@@ -4,6 +4,7 @@ export const NIGHTS = [
   { id: 'pain', week: '01', course: '內外科護理學(1)', title: '疼痛夜', unit: '疼痛個案的護理' },
   { id: 'surgery', week: '02', course: '內外科護理學(1)', title: '手術夜', unit: '手術個案的護理' },
   { id: 'oncology', week: '03', course: '內外科護理學(1)', title: '腫瘤夜', unit: '腫瘤與護理' },
+  { id: 'htn', week: '04', course: '內外科護理學(1)', title: '高血壓夜', unit: '高血壓' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
