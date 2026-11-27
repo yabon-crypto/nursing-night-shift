@@ -41,6 +41,7 @@ export const NIGHTS = [
   { id: 'neuro', week: '17', course: '內外科護理學(2)', title: '神經評估與癲癇夜', unit: '神經系統：緒論、評估、常見問題、癲癇' },
   { id: 'neurotx', week: '18', course: '內外科護理學(2)', title: '頭傷脊髓夜', unit: '神經系統：頭部創傷、腦手術、脊髓損傷、椎間盤、腦瘤' },
   { id: 'stroke', week: '19', course: '內外科護理學(2)', title: '中風與退化性神經疾病夜', unit: '神經系統：中風、巴金森、阿茲海默、MS、重症肌無力' },
+  { id: 'emerg', week: '20', course: '內外科護理學(2)', title: '急診夜', unit: '急症護理：檢傷、CPR、休克、敗血症、中毒、環境傷害' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
