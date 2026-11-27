@@ -10,7 +10,29 @@
 // (疼痛_A4複習講義); it is teaching material, not a clinical guideline, and is reviewed by the
 // teacher before students play. The rest of the format is the template's (README.md 〈加一床病人〉).
 
-export const NIGHT = { title: '疼痛夜', ward: '外科' };
+// The unit's knowledge points, each tied to where it is taught in the handout. Every question
+// carries `kp: [...]`; the summary and the teacher's page group answers by these.
+export const NIGHT = {
+  title: '疼痛夜', ward: '外科', unit: '疼痛個案的護理',
+  kps: [
+    { id: 'P01', name: '疼痛定義：病人說痛就是痛', ref: '講義第 1 節 疼痛的定義' },
+    { id: 'P02', name: 'Aδ／C 纖維與致痛、止痛物質', ref: '講義第 2 節 傳導生理' },
+    { id: 'P03', name: '閘門控制理論', ref: '講義第 2 節、第 7 節' },
+    { id: 'P04', name: '急性痛 vs 慢性痛', ref: '講義第 3 節 疼痛的分類' },
+    { id: 'P05', name: '轉移痛（牽扯痛）', ref: '講義第 3 節 依疼痛來源' },
+    { id: 'P06', name: 'PQRST 與疼痛評估工具', ref: '講義第 4 節 疼痛評估' },
+    { id: 'P07', name: 'WHO 三原則：口服、按時、階梯', ref: '講義第 5 節 WHO 三階梯' },
+    { id: 'P08', name: 'NSAIDs 與天花板效應', ref: '講義第 5、6 節 非鴉片類' },
+    { id: 'P09', name: '鴉片類副作用：便祕', ref: '講義第 6 節 鴉片類副作用' },
+    { id: 'P10', name: '呼吸抑制與 Naloxone', ref: '講義第 6 節 鴉片類副作用' },
+    { id: 'P11', name: 'PCA 與 Fentanyl 貼片', ref: '講義第 6 節 止痛藥物總表' },
+    { id: 'P12', name: '耐藥性、依賴與成癮迷思', ref: '講義第 6 節、第 8 節第 7 點' },
+    { id: 'P13', name: 'Morphine 與 Demerol 的使用', ref: '講義第 6 節 止痛藥物總表' },
+    { id: 'P14', name: '非藥物處置 N1–N5', ref: '講義第 7 節 非藥物處置' },
+    { id: 'P15', name: '給藥後評值與持續監測', ref: '講義第 8 節 護理處置・評值' },
+    { id: 'P16', name: '通知醫師（ISBAR）與護理職權', ref: '小背包〈通知醫師：ISBAR〉' },
+  ],
+};
 
 // The small calls: things an aide or a student can do once told, or that need nothing at all.
 export const PUBLIC_CALLS = [
@@ -98,6 +120,7 @@ export const POSTOP = {
   steps: {
     first: {
       ask: '陳先生抱著肚子呻吟。你先做什麼？',
+      kp: ['P06', 'P01', 'P04'],
       askWarn: '陳先生痛到發抖。你先做什麼？',
       hints: ['疼痛處置的第一步一定是「評估」，而且要用工具。',
         '用數字量表（0–10）問痛幾分，再用 PQRST 問：誘發／緩解、性質、部位、程度、時間。'],
@@ -114,6 +137,7 @@ export const POSTOP = {
     },
     pca: {
       ask: '陳太太說：「他睡著時看起來也很痛，所以我一直幫他按。」你怎麼做？',
+      kp: ['P11', 'P10'],
       hints: ['PCA 的「P」是誰？', 'PCA 有鎖定時間和劑量上限，安全的前提是「只有病人本人清醒時自己按」。'],
       options: [
         { id: 'teach', text: '先數呼吸、看意識，再跟太太說明 PCA 只能病人自己按，請她改用陪伴、按摩', grade: 'best', min: 4, next: 'nonpharm',
@@ -128,6 +152,7 @@ export const POSTOP = {
     },
     nonpharm: {
       ask: '陳先生想翻身、咳痰，但不敢動。除了藥物，你還可以？',
+      kp: ['P03', 'P14'],
       hints: ['想想「粗的關門、細的開門」。', '刺激較粗的觸覺纖維能在脊髓後角把閘門關小：按摩、冷熱敷、TENS；翻身咳嗽時用枕頭固定傷口。'],
       options: [
         { id: 'gate', text: '教他用枕頭壓住傷口再翻身、咳嗽，輕輕按摩傷口周圍，配合深慢呼吸', grade: 'best', min: 6, state: 'eased', next: 'reassess',
@@ -142,6 +167,7 @@ export const POSTOP = {
     },
     reassess: {
       ask: '你依醫囑從靜脈追加了一次止痛藥。什麼時候要再評估？',
+      kp: ['P15'],
       hints: ['給藥之後要「評值」：藥效高峰在什麼時候？', '靜脈約 15–30 分鐘、口服約 1 小時後再評估疼痛分數與副作用。'],
       options: [
         { id: 'iv30', text: '15–30 分鐘後再評估疼痛分數，也看呼吸和意識', grade: 'best', min: 30, state: 'relief', next: 'done', outcome: 'stable',
@@ -202,6 +228,7 @@ export const OPIOID = {
   steps: {
     first: {
       ask: '黃阿嬤叫不太醒、瞳孔很小。你先做什麼？',
+      kp: ['P10'],
       askWarn: '阿嬤嘴唇發紫、呼吸很慢。你先做什麼？',
       hints: ['鴉片類「最危險」的副作用是什麼？要先評估哪一項生命徵象？',
         '完整數一分鐘的呼吸次數和深度，同時大聲叫她、拍肩；呼吸少於 10 次/分就是呼吸抑制。'],
@@ -218,6 +245,7 @@ export const OPIOID = {
     },
     act: {
       ask: '呼吸 8 次/分、血氧 88%。接下來？',
+      kp: ['P10', 'P16'],
       hints: ['先處理「現在」的危險：停什麼、給什麼、叫誰？',
         '停止鴉片類、給氧、持續叫醒並鼓勵深呼吸，同時用 ISBAR 通知醫師、備好拮抗劑和急救車。'],
       options: [
@@ -233,6 +261,7 @@ export const OPIOID = {
     },
     drug: {
       ask: '醫師來了：「準備拮抗劑。」要準備哪一個？',
+      kp: ['P10'],
       hints: ['拮抗劑要對應「哪一類藥」。', '嗎啡是鴉片類 → 鴉片類拮抗劑。Flumazenil 拮抗的是 Benzodiazepine。'],
       options: [
         { id: 'naloxone', text: 'Naloxone（Narcan®），依醫囑稀釋後慢慢給', grade: 'best', min: 5, state: 'reversed', next: 'after',
@@ -247,6 +276,7 @@ export const OPIOID = {
     },
     after: {
       ask: '阿嬤醒了，呼吸 16 次/分。接下來？',
+      kp: ['P10', 'P15', 'P07'],
       hints: ['Naloxone 和嗎啡，誰的作用時間比較長？', 'Naloxone 作用比嗎啡短，呼吸抑制可能再出現；也要重新評估疼痛，拮抗後痛會回來。'],
       options: [
         { id: 'monitor', text: '持續監測呼吸、意識和血氧，重新評估疼痛，報告醫師調整止痛計畫', grade: 'best', min: 20, state: 'pain', next: 'done', outcome: 'stable',
@@ -305,6 +335,7 @@ export const CANCER = {
   steps: {
     first: {
       ask: '林先生閉著眼、安靜躺著，生命徵象都正常。你怎麼判斷他痛不痛？',
+      kp: ['P04', 'P06', 'P01'],
       hints: ['慢性痛和急性痛的表現一樣嗎？「急性看得到、慢性藏起來」。'],
       options: [
         { id: 'ask', text: '坐下來，用 0–10 分量表問他，也問他怎麼看止痛藥', grade: 'best', min: 5, state: 'asked', next: 'clock',
@@ -319,6 +350,7 @@ export const CANCER = {
     },
     clock: {
       ask: '林先生說「痛到受不了才吃」。醫師開的是口服嗎啡，你怎麼說明？',
+      kp: ['P07'],
       hints: ['WHO 給藥三原則之一，和「時鐘」有關。'],
       options: [
         { id: 'clock', text: '說明要按時吃，在疼痛變嚴重之前吃，血中濃度才穩定', grade: 'best', min: 4, next: 'myth',
@@ -333,6 +365,7 @@ export const CANCER = {
     },
     myth: {
       ask: '林先生還是擔心：「吃嗎啡會不會上癮？」你怎麼回答？',
+      kp: ['P12', 'P14'],
       hints: ['分清楚耐藥性、生理依賴、心理依賴和成癮。'],
       options: [
         { id: 'explain', text: '說明依醫囑控制癌痛很少造成成癮；需要調劑量是耐藥性，不是上癮，醫師會評估', grade: 'best', min: 5, state: 'eased', next: 'side',
@@ -347,6 +380,7 @@ export const CANCER = {
     },
     side: {
       ask: '開始按時吃嗎啡，最常見、而且要預防性處理的副作用是？',
+      kp: ['P09'],
       hints: ['這個副作用不會因為耐藥而消失。'],
       options: [
         { id: 'stool', text: '便祕：依醫囑預防性給軟便劑，多喝水、高纖飲食、適度活動', grade: 'best', min: 3, next: 'done', outcome: 'stable',
@@ -406,6 +440,7 @@ export const REFERRED = {
   steps: {
     first: {
       ask: '吳伯伯揉著左手臂，說痠痛想要貼布。你先做什麼？',
+      kp: ['P05', 'P06'],
       askWarn: '吳伯伯冒冷汗、胸悶。你先做什麼？',
       options: [
         { id: 'pqrst', text: '用 PQRST 問清楚：什麼時候開始、什麼情況會痛、哪裡痛、有沒有痛到別處', grade: 'best', min: 3, state: 'pqrst', next: 'ekg',
@@ -420,6 +455,7 @@ export const REFERRED = {
     },
     ekg: {
       ask: '胸口悶，痛到左手和下巴。接下來？',
+      kp: ['P05', 'P16'],
       options: [
         { id: 'ecg', text: '讓他臥床休息、給氧，馬上做 12 導程心電圖，並用 ISBAR 通知醫師', grade: 'best', min: 8, state: 'ekgdone', next: 'drug', draw: true,
           say: '心電圖跑出來：II、III、aVF 的 ST 段上升。「（I）11C 吳伯伯。（S）胸悶放射到左手和下巴。（B）糖尿病、高血壓。（A）血壓 150/88、心跳 98，心電圖下壁 ST 上升。（R）請馬上來看，是否啟動心導管室。」阿哲：「馬上到，先抽心肌酵素。」' },
@@ -433,6 +469,7 @@ export const REFERRED = {
     },
     drug: {
       ask: '醫師開了舌下 NTG，胸痛沒緩解可給 Morphine。給 Morphine 你要注意？',
+      kp: ['P13', 'P10'],
       options: [
         { id: 'watch', text: '給藥前後監測血壓、呼吸次數和意識：它能止痛、減輕心臟負荷，但會呼吸抑制、低血壓', grade: 'best', min: 10, state: 'treated', next: 'done', outcome: 'cath',
           say: 'NTG 含了一顆，胸悶從 5 分降到 2 分。心導管室打來說準備好了，你和傳送員阿凱一起推吳伯伯下樓。' },
@@ -462,7 +499,112 @@ export const REFERRED = {
   },
 };
 
-export const PUBLIC_CASES = [POSTOP, OPIOID, CANCER, REFERRED];
+
+// 03C · 鷹架提示一：Fentanyl 貼片、熱敷禁忌、NSAIDs 天花板效應、Aδ／C 纖維
+export const PATCH = {
+  id: 'ppatch', bed: '03C', nurse: '怡君', name: '劉女士', who: '劉女士 · 52 歲 · 乳癌骨轉移，今天開始用 Fentanyl 貼片',
+  scaffold: 'h1',
+  short: '貼片貼了還是痛，想多貼一片', late: 'worse', extra: 'pain', extraOk: ['3 分'], extraWarn: ['5 分'],
+  results: { stable: '劉女士的痛降到 3 分，也弄懂了貼片和止痛藥怎麼用' },
+  labs: {
+    rows: [['血色素 Hb', 11.0, 'g/dL', '12–16', 'L'], ['血小板 Platelet', 168, '×10³/µL', '150–400'],
+      ['鈣 Ca', 10.9, 'mg/dL', '8.5–10.5', 'H'], ['肌酸酐 Cr', 0.9, 'mg/dL', '0.6–1.2']],
+    note: '血鈣偏高，和骨轉移有關，要留意便祕、意識改變。血小板還在正常範圍，但吃 NSAIDs 仍要注意出血和黑便。',
+  },
+  call: '學姊，{bed} 的劉女士說貼片貼了還是很痛，想要再多貼一片。',
+  again: '學姊！{bed} 的劉女士女兒把熱敷袋壓在貼片上，她現在好想睡、叫比較不醒！',
+  phone: '好，她痛的話就再多貼一片',
+  callWhy: 'Fentanyl 貼片起效要 12–24 小時，不能因為還沒效就自己加貼；要到床邊評估疼痛、確認醫囑的突破痛用藥。',
+  intro: '學姊，這是劉女士，52 歲，乳癌骨轉移。白班十點幫她換成 Fentanyl 貼片，她說貼了還是很痛。',
+  introLate: '學姊！劉女士好想睡，她女兒剛剛把熱敷袋放在貼片上……',
+  states: {
+    start: { hr: 98, bp: [134, 82], spo2: 97, pain: null, mind: '清醒，皺眉，扶著腰' },
+    scored: { hr: 98, bp: [134, 82], spo2: 97, pain: '7 分', mind: '清醒，說骨頭深處悶悶灼灼的' },
+    worse: { hr: 106, bp: [142, 88], spo2: 97, pain: '8 分', mind: '痛到翻來覆去' },
+    sleepy: { hr: 70, bp: [108, 64], spo2: 92, pain: undefined, mind: '昏昏欲睡，呼吸變慢' },
+    gi: { hr: 100, bp: [130, 80], spo2: 97, pain: undefined, mind: '清醒，說胃悶痛、想吐' },
+    eased: { hr: 84, bp: [124, 76], spo2: 98, pain: '3 分', mind: '清醒，表情放鬆', calm: true },
+    warned: { hr: 64, bp: [100, 60], spo2: 89, pain: undefined, mind: '叫不太醒，呼吸 9 次/分' },
+  },
+  steps: {
+    first: {
+      ask: '劉女士說貼片貼了 12 小時還是痛，想再多貼一片。你怎麼做？',
+      kp: ['P11', 'P06', 'P15'],
+      hints: ['Fentanyl 貼片從貼上到有效，要多久？', '貼片 12–24 小時才起效；這段時間的疼痛要評估，並依醫囑給短效止痛藥（突破痛用藥）。'],
+      options: [
+        { id: 'explain', text: '先評估疼痛分數，說明貼片要 12–24 小時才完全起效，依醫囑先給突破痛用藥', grade: 'best', min: 5, state: 'scored', next: 'heat',
+          say: '劉女士：「7 分。原來還沒到時間。」你依醫囑給了短效止痛藥，一小時後再來評估。' },
+        { id: 'more', text: '她說很痛，就再多貼一片', grade: 'bad', min: 3, state: 'sleepy',
+          say: '幾個小時後，劉女士昏昏沉沉，呼吸變慢了。',
+          why: '沒有醫囑不能自己加貼；貼片起效慢，等藥效出來就會過量，造成過度鎮靜、呼吸抑制。' },
+        { id: 'swap', text: '可能這片沒黏好，撕掉換一片新的', grade: 'ok', min: 3, state: 'worse',
+          say: '新的貼片又要重新等十幾個小時才有效。',
+          why: '貼片 12–24 小時才起效、約 72 小時更換；提早撕掉重貼只會讓起效時間重新計算。' },
+      ],
+    },
+    heat: {
+      ask: '劉女士的女兒拿出熱敷袋：「我幫媽媽敷在貼片上，藥會吸收比較快吧？」',
+      kp: ['P11'],
+      hints: ['熱會讓皮膚血流增加，貼片的藥會怎麼樣？'],
+      options: [
+        { id: 'noheat', text: '請她不要熱敷貼片處：熱會讓藥一下子吸收太多，可能過量', grade: 'best', min: 3, next: 'nsaid',
+          say: '女兒把熱敷袋收起來：「還好有問妳。」你提醒她洗澡、電毯、發燒時也要注意貼片處。' },
+        { id: 'yesheat', text: '好主意，熱敷可以讓藥效快一點', grade: 'bad', min: 20, state: 'sleepy',
+          say: '二十分鐘後，劉女士叫不太醒了。',
+          why: 'Fentanyl 貼片處要避免熱敷，熱會加速吸收而過量，造成呼吸抑制。' },
+        { id: 'short', text: '熱敷十分鐘就好，不要太久', grade: 'ok', min: 10,
+          say: '女兒照做了，你心裡有點不安。',
+          why: '貼片處不論時間長短都應避免熱敷；要減輕骨痛，可以熱敷在別的部位或用其他非藥物方法。' },
+      ],
+    },
+    nsaid: {
+      ask: '劉女士說：「醫生開的消炎止痛藥（NSAIDs），我一次吃兩顆比較有效吧？」',
+      kp: ['P08'],
+      hints: ['非鴉片類和鴉片類，哪一種有「天花板效應」？'],
+      options: [
+        { id: 'ceiling', text: '說明 NSAIDs 有天花板效應，超過劑量止痛不會更強、副作用更多；照醫囑飯後吃，觀察黑便', grade: 'best', min: 4, next: 'fiber',
+          say: '劉女士點點頭：「那我照時間吃，飯後吃。」你也請她解大便時看一下顏色。' },
+        { id: 'double', text: '可以，吃越多越有效', grade: 'bad', min: 3, state: 'gi',
+          say: '半夜劉女士說胃悶痛、想吐。',
+          why: 'NSAIDs 有天花板效應（有效界限），加量不加效，反而增加胃潰瘍、出血的風險。沒有天花板效應的是鴉片類。' },
+        { id: 'empty', text: '照醫囑一顆就好，空腹吃吸收比較快', grade: 'ok', min: 2, state: 'gi',
+          say: '空腹吃藥後，劉女士說胃有點不舒服。',
+          why: '劑量對了，但 NSAIDs 會傷胃，要飯後或配牛奶吃。' },
+      ],
+    },
+    fiber: {
+      ask: '劉女士問：「骨頭深處那種悶悶灼灼、說不出哪裡的痛，跟剛剛撞到床欄那種刺一下的痛，怎麼不一樣？」',
+      kp: ['P02'],
+      hints: ['想想「A 快準、C 慢鈍」。'],
+      options: [
+        { id: 'cfiber', text: '悶灼、定位模糊的慢速痛走 C 纖維；撞到那種銳利、定位清楚的快速痛走 Aδ 纖維', grade: 'best', min: 3, state: 'eased', next: 'done', outcome: 'stable',
+          say: '你補充：「組織受傷會釋放前列腺素等致痛物質，NSAIDs 就是抑制前列腺素。」一小時後再評估：3 分。劉女士：「懂了以後，比較不怕了。」' },
+        { id: 'adelta', text: '悶灼痛走 Aδ 纖維，刺痛走 C 纖維', grade: 'bad', min: 2,
+          say: '劉女士聽得一頭霧水。',
+          why: '說反了。Aδ 有髓鞘、快速銳痛、定位清楚；C 無髓鞘、慢速灼痛痠痛、定位模糊。' },
+        { id: 'abeta', text: '兩種都是 Aβ 纖維傳的，只是強度不同', grade: 'bad', min: 2,
+          say: '劉女士：「所以都一樣嗎？」',
+          why: 'Aβ 粗纖維傳觸覺、壓覺，是閘門控制理論裡「關門」的那一條；痛覺由 Aδ 和 C 纖維傳導。' },
+      ],
+    },
+  },
+  warn: { state: 'warned', line: '怡君：「學姊！劉女士叫不太醒，呼吸好慢！」', log: '劉女士過度鎮靜、呼吸 9 次/分' },
+  fail: {
+    title: '劉女士整晚沒有得到正確的止痛照護',
+    text: '貼片加貼、熱敷、NSAIDs 加量，都可能讓止痛藥變成危險。癌痛病人和家屬需要護理師清楚說明每一種藥怎麼用。',
+  },
+  card: {
+    title: 'Fentanyl 貼片、NSAIDs 與痛覺纖維：國考重點',
+    points: [
+      'Fentanyl 貼片 12–24 小時起效、每 72 小時更換；貼平坦完整少毛處，可貼多片但要依醫囑，貼片處避免熱敷。',
+      'NSAIDs 抑制前列腺素：有天花板效應，加量不加效；飯後或配牛奶，注意黑便、出血。',
+      'Aδ 纖維：快速、銳痛、定位清楚；C 纖維：慢速、灼痛痠痛、定位模糊。口訣「A 快準、C 慢鈍」。',
+      '突破痛：長效止痛藥起效前或之間的痛，依醫囑給短效止痛藥，並在給藥後再評估。',
+    ],
+  },
+};
+
+export const PUBLIC_CASES = [POSTOP, PATCH, OPIOID, CANCER, REFERRED];
 
 // The backpack: what the student may read before answering. From the teacher's 疼痛 A4 handout.
 export const BACKPACK = {
@@ -520,3 +662,45 @@ export const BACKPACK = {
 
 // CPR: chest compressions to a beat (template default).
 export const CPR = { presses: 30, slowest: 100, fastest: 120, maxGap: 2.5 };
+
+// Pre-test (A) before the shift and post-test (B) after it: parallel forms, one question per
+// knowledge point, all written for this game (自編). The first option is the answer; the game
+// shuffles them on screen.
+export const TESTS = {
+  A: [
+    { kp: 'P01', q: '下列有關疼痛的敘述，何者正確？', o: ['病人主訴疼痛，就表示疼痛存在', '疼痛一定會伴隨生命徵象改變', '找不到病因的疼痛多為心因性，可以不處理', '病人睡得著就表示不痛'] },
+    { kp: 'P02', q: '被針扎到後立即出現、位置清楚的銳痛，主要由哪一種纖維傳導？', o: ['Aδ 纖維', 'Aα 纖維', 'Aβ 纖維', 'C 纖維'] },
+    { kp: 'P03', q: '護理師使用 TENS（經皮電神經刺激）協助病人減輕疼痛，其理論依據為何？', o: ['閘門控制理論', '特異性理論', '型態理論', '內生性鴉片理論'] },
+    { kp: 'P04', q: '下列何者最符合慢性疼痛病人的表現？', o: ['沉默、退縮、閉目靜臥', '心跳加快、血壓上升', '瞳孔放大、盜汗', '疼痛持續少於 3 個月'] },
+    { kp: 'P05', q: '膽囊炎病人常出現的轉移痛位置為何？', o: ['右肩胛', '左肩', '下頷', '左手臂內側'] },
+    { kp: 'P06', q: 'PQRST 疼痛評估中，「什麼情況會讓疼痛加劇或緩解」屬於哪一項？', o: ['P', 'Q', 'R', 'T'] },
+    { kp: 'P07', q: '癌症病人使用止痛藥，最優先考慮的給藥途徑為何？', o: ['口服', '肌肉注射', '靜脈注射', '肛門栓劑'] },
+    { kp: 'P08', q: '有關 NSAIDs 的敘述，下列何者錯誤？', o: ['沒有天花板效應，劑量越高止痛越強', '作用為抑制前列腺素合成', '宜飯後或配牛奶服用', '需注意出血與黑便'] },
+    { kp: 'P09', q: '鴉片類止痛藥最常見、且不會因耐藥性而消失的副作用為何？', o: ['便祕', '呼吸抑制', '皮膚搔癢', '尿液滯留'] },
+    { kp: 'P10', q: '病人使用嗎啡後呼吸 7 次/分、叫不易醒，應優先準備哪一種藥物？', o: ['Naloxone', 'Flumazenil', 'Atropine', 'Epinephrine'] },
+    { kp: 'P11', q: '有關 Fentanyl 止痛貼片，下列何者正確？', o: ['貼上後約 12～24 小時才達止痛效果', '貼上後立即產生止痛效果', '應每天更換一次', '可在貼片處熱敷以加速吸收'] },
+    { kp: 'P12', q: '突然停用鴉片類藥物後出現禁斷症狀，屬於下列何者？', o: ['生理依賴', '耐藥性', '心理依賴', '藥物過敏'] },
+    { kp: 'P13', q: 'Demerol（Meperidine）不適合用於癌症長期止痛，主要原因為何？', o: ['作用時間短，代謝物蓄積易引起抽搐', '止痛效果太強', '只能口服給藥', '沒有止痛效果'] },
+    { kp: 'P14', q: '引導病人聽音樂、想像愉快的場景以減輕疼痛，屬於哪一類非藥物處置？', o: ['改變病人對疼痛的認知（分散注意力）', '減少或去除致痛因素', '皮膚刺激', '針灸'] },
+    { kp: 'P15', q: '靜脈注射止痛藥後，評值止痛效果最適當的時機為何？', o: ['給藥後 15～30 分鐘', '給藥後 5 分鐘', '給藥後 2 小時', '下一個班別交班時'] },
+    { kp: 'P16', q: 'ISBAR 交班溝通模式中，「R」代表什麼？', o: ['建議或請求', '病人背景', '護理評估', '自我介紹'] },
+  ],
+  B: [
+    { kp: 'P01', q: '病人表示疼痛 6 分，但正和家人說笑。護理師最適當的判斷為何？', o: ['以病人主訴為準，持續評估並處理', '病人誇大，應減少止痛藥', '以行為表現為準，記錄為輕度疼痛', '先給安慰劑測試是否真的痛'] },
+    { kp: 'P02', q: '下列哪一種物質具有抑制疼痛傳導的作用？', o: ['Enkephalin（腦啡）', 'Substance P', 'Bradykinin', 'Prostaglandin E'] },
+    { kp: 'P03', q: '依閘門控制理論，下列哪一項措施可以「關小閘門」減輕疼痛？', o: ['按摩以刺激較粗的觸覺纖維', '增加 C 纖維的傳導', '讓病人完全不動', '增加 Substance P 的釋放'] },
+    { kp: 'P04', q: '術後第一天的病人疼痛時，最可能出現下列哪一種表現？', o: ['血壓、心跳、呼吸上升', '生命徵象完全不變', '長期憂鬱、退縮', '疼痛已持續超過 6 個月'] },
+    { kp: 'P05', q: '病人主訴左手臂內側及下頷疼痛，護理師首先應懷疑下列何者？', o: ['心肌缺氧', '頸椎退化', '顳顎關節炎', '肌肉拉傷'] },
+    { kp: 'P06', q: '評估 4 歲兒童或溝通困難者的疼痛，最適合使用哪一種工具？', o: ['臉譜量表', '數字疼痛量表（NRS）', '視覺類比量表（VAS）', '麥吉爾疼痛問卷'] },
+    { kp: 'P07', q: '依 WHO 原則，癌痛病人的止痛藥應該如何給？', o: ['固定時間按時給，在疼痛加劇前給', '痛到受不了時再給', '只在夜間給', '盡量延後開始使用'] },
+    { kp: 'P08', q: '下列哪一種藥物具有「天花板效應」？', o: ['Ibuprofen', 'Morphine', 'Fentanyl', 'Oxycodone'] },
+    { kp: 'P09', q: '長期服用口服嗎啡的病人，下列護理措施何者最適當？', o: ['預防性給予軟便劑，並鼓勵多喝水、高纖飲食', '出現便祕後再給軟便劑', '限制水分攝取', '減少下床活動'] },
+    { kp: 'P10', q: '給予 Naloxone 後病人清醒了，護理師仍需持續監測呼吸，主要原因為何？', o: ['Naloxone 的作用時間比嗎啡短', 'Naloxone 本身會造成呼吸抑制', 'Naloxone 會使血壓下降', 'Naloxone 容易成癮'] },
+    { kp: 'P11', q: '有關病人自控式止痛（PCA）的衛教，下列何者正確？', o: ['只能由病人本人按壓追加劑量', '病人睡著時家屬可以代按', '機器沒有劑量上限', '按越多次越安全'] },
+    { kp: 'P12', q: '癌痛病人擔心「吃嗎啡會上癮」而忍痛，護理師最適當的回應為何？', o: ['依醫囑控制癌痛很少造成成癮，按時服藥能提升生活品質', '會上癮，所以盡量忍耐', '改吃安眠藥幫助入睡就好', '只在痛到受不了時才吃'] },
+    { kp: 'P13', q: '癌末病人重度疼痛，首選的止痛藥物為何？', o: ['口服 Morphine', 'Acetaminophen', 'Demerol', 'Aspirin'] },
+    { kp: 'P14', q: '有關非藥物止痛處置，下列敘述何者正確？', o: ['應搭配藥物一起使用', '可以完全取代止痛藥', '只適用於急性疼痛', '只能由醫師執行'] },
+    { kp: 'P15', q: '口服止痛藥後，大約多久要再評估疼痛？', o: ['約 1 小時', '5 分鐘', '15 分鐘', '4 小時'] },
+    { kp: 'P16', q: '病人疑似嗎啡過量，下列哪一項護理行為超出護理職權？', o: ['沒有醫囑就自行給予 Naloxone', '停止嗎啡輸注並給氧', '持續叫醒病人、鼓勵深呼吸', '立即通知醫師'] },
+  ],
+};

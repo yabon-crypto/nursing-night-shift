@@ -165,6 +165,7 @@
             <!-- 大爛班's red stamp, slanted over the numbers (drawn by game.js, shown on that shift only) -->
             <div class="stats-wrap"><div class="stats" id="hStats"></div><canvas class="stamp" id="hStamp" width="460" height="200" role="img" aria-label="大爛班" hidden></canvas></div>
             <p class="learn" id="hLearn"></p>
+            <p class="upload" id="hUpload"></p>
             <ol class="caselist" id="hCases"></ol>
             <span class="mark">護理夜班闖關 · 內外科護理學</span>
             <p class="credit"></p>
@@ -285,6 +286,17 @@
             <small>按 Enter 也可以開始</small>
           </div>
         </footer>
+      </div>
+
+      <!-- the pre- and post-test (TESTS in public-cases.js) -->
+      <div class="pause testwrap" id="test" hidden>
+        <div class="pausecard testcard" role="dialog" aria-modal="true" aria-labelledby="testTitle">
+          <h2 id="testTitle">前測</h2>
+          <p id="testIntro" class="test-intro"></p>
+          <div id="testBody"></div>
+          <p id="testMsg" class="test-msg" aria-live="polite"></p>
+          <button class="btn go" id="testGo" type="button">送出</button>
+        </div>
       </div>
 
       <!-- the backpack: study notes the student may read before answering (BACKPACK in public-cases.js) -->

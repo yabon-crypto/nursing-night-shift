@@ -12,7 +12,8 @@ import { RenderPass } from './vendor/three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './vendor/three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from './vendor/three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from './vendor/three/addons/utils/BufferGeometryUtils.js';
-import { PUBLIC_CALLS, DEEP_CALLS, DAWN_CALLS, AFTER_PHONE, PUBLIC_CASES, CPR, NIGHT, BACKPACK } from './public-cases.js';
+import { PUBLIC_CALLS, DEEP_CALLS, DAWN_CALLS, AFTER_PHONE, PUBLIC_CASES, CPR, NIGHT, BACKPACK, TESTS } from './public-cases.js';
+import { UPLOAD_URL } from './config.js';
 import { CHATTER } from './chatter.js';
 
 // game.css hangs off this class; set it here too so a host page that owns <body> still gets it
@@ -905,7 +906,7 @@ async function boot() {
     started: false, mode: 'walk', map: false, t: START,
     energy: 82, full: 35, bladder: 20, eaten: 0, cold: false, interrupted: false, interruptAt: PACE.dinnerCut + Math.random() * 0.2, labs: [],
     calls: {}, current: null, ended: false, paused: false,
-    pgy: 'm', shift: 'normal', trace: [], score: {}, packSec: 0,
+    pgy: 'm', shift: 'normal', trace: [], score: {}, packSec: 0, tests: null, testOpen: false, session: Math.random().toString(36).slice(2, 10),
     stats: { callsIn: 0, wakeups: 0, sleptMin: 0, wentFine: 0, phoned: 0, ignoredFine: 0, unanswered: 0, worsened: 0 },
     sleepStart: 0, nextCallAt: Infinity, call: null,
   };
@@ -1262,9 +1263,11 @@ async function boot() {
   // this page: nothing is sent anywhere; the student downloads it from the summary.
   const GRADE_ZH = { best: '最佳', ok: '可接受', bad: '錯誤', warn: '警訊', '': '' };
   const SCAFFOLD_ZH = { fade: '逐步撤除鷹架', h1: '鷹架提示一', h2: '鷹架提示二', none: '無鷹架' };
+  const KP = Object.fromEntries((NIGHT.kps || []).map(k => [k.id, k]));
+  const kpText = step => (step?.kp || []).map(id => `${id} ${KP[id]?.name || ''}`).join('；');
   function trace(e) {
     const c = S.mode === 'pcase' && PC.id ? PCASE[PC.id] : null;
-    S.trace.push({ seq: S.trace.length + 1, real: new Date().toISOString(), game: S.started ? fmt(S.t) : '',
+    S.trace.push({ seq: S.trace.length + 1, student: S.nick || '', kp: '', real: new Date().toISOString(), game: S.started ? fmt(S.t) : '',
       bed: c ? CASES[PC.id].bed : '', patient: c ? c.name : '', scaffold: c ? SCAFFOLD_ZH[c.scaffold || 'none'] : '',
       step: '', question: '', choice: '', grade: '', first: '', hints: '', note: '', ...e,
       grade_zh: GRADE_ZH[e.grade ?? ''] ?? e.grade });
@@ -1306,7 +1309,8 @@ async function boot() {
   // 17:00, once the doctor has read the handover: draw the night
   function startPublicNight() {
     PUBLIC_CASES.forEach(c => { CASES[c.id] = { bed: wb(c.bed), kind: 'public', level: 'red', nurse: c.nurse, short: c.short }; });
-    const want = (S.shift === 'hard' ? 6 : 4) + Math.floor(Math.random() * 3);
+    // every bed of the system's night rings, so every knowledge point gets asked
+    const want = PUBLIC_CASES.length;
     // each slot takes a bed it can ring at, in a random order; a dark slot takes a 半夜 bed first
     const left = pickN(PUBLIC_CASES, PUBLIC_CASES.length), filled = [];
     for (const slot of NIGHT_SLOTS) {
@@ -1463,7 +1467,7 @@ async function boot() {
       // fading scaffolds are handed over, not asked for
       if ((c.scaffold || 'none') === 'fade') {
         const k = hintsAllowed(c, step);
-        for (let i = 0; i < k; i++) { say('hint', `提示${'一二'[i]}：${step.hints[i]}`); trace({ event: '鷹架提示（自動）', step: PC.step, question: step.ask, note: step.hints[i], hints: i + 1 }); }
+        for (let i = 0; i < k; i++) { say('hint', `提示${'一二'[i]}：${step.hints[i]}`); trace({ event: '鷹架提示（自動）', step: PC.step, question: step.ask, kp: kpText(step), note: step.hints[i], hints: i + 1 }); }
         PC.hintsShown = k;
         if (k) { $('pcLog').innerHTML = PC.log.map(l => `<p class="${l.cls}">${esc(l.text)}</p>`).join(''); $('pcLog').scrollTop = $('pcLog').scrollHeight; }
       }
@@ -1482,7 +1486,7 @@ async function boot() {
     if (i !== PC.hintsShown || i >= hintsAllowed(c, step)) return;
     PC.hintsShown++;
     say('hint', `提示${'一二'[i]}：${step.hints[i]}`);
-    trace({ event: '看提示', step: PC.step, question: step.ask, note: step.hints[i], hints: PC.hintsShown });
+    trace({ event: '看提示', step: PC.step, question: step.ask, kp: kpText(step), note: step.hints[i], hints: PC.hintsShown });
     renderPublicCase();
   });
   const EXTRA = { sugar: ['血糖', '還沒測'], ekg: ['心電圖', '還沒做'], breath: ['呼吸聲', '還沒聽'], urine: ['尿量', '還沒看'], skin: ['皮膚', '還沒看'],
@@ -1586,8 +1590,8 @@ async function boot() {
     if (!o || PC.off.has(o.id)) return;
     say('you', o.text); plog(`你：${o.text}`, o.grade, true);
     PC.tries++;
-    trace({ event: '作答', step: PC.step, question: step.ask, choice: o.text, grade: o.grade, first: PC.tries === 1 ? '是' : '否', hints: PC.hintsShown, note: o.grade === 'best' ? '' : (o.why || '') });
-    (S.score[PC.id + ':' + PC.step] ??= { bed: CASES[PC.id].bed, step: PC.step, first: o.grade, hints: PC.hintsShown, tries: 0 }).tries++;
+    trace({ event: '作答', step: PC.step, question: step.ask, kp: kpText(step), choice: o.text, grade: o.grade, first: PC.tries === 1 ? '是' : '否', hints: PC.hintsShown, note: o.grade === 'best' ? '' : (o.why || '') });
+    if (step.kp) (S.score[PC.id + ':' + PC.step] ??= { bed: CASES[PC.id].bed, step: PC.step, question: step.ask, kp: step.kp, first: o.grade, firstChoice: o.text, hints: PC.hintsShown, tries: 0 }).tries++;
     if (o.grade === 'best' && o.next !== PC.step) PC.stepNo++;
     const began = S.t;
     S.t += o.min || 0;
@@ -1693,6 +1697,8 @@ async function boot() {
     return lines.length ? '<li class="tiphead">照顧自己</li>' + lines.map(t => `<li class="tip">${esc(t)}</li>`).join('') : '';
   }
   function publicSummary() {
+    // the post-test comes first, with the clock stopped; the summary follows it
+    if (!S.tests?.B) { if (!S.testOpen) { S.mode = 'end'; S.paused = true; ['pcase', 'pdeath', 'dialog', 'sleep', 'scall', 'recall', 'eat', 'interrupt', 'glab'].forEach(id => { $(id).hidden = true; }); openTest('B', () => { S.paused = false; publicSummary(); }); } return; }
     if (S.ended) return;
     S.ended = true; S.mode = 'end';
     ['pcase', 'pdeath', 'dialog', 'sleep', 'scall', 'recall', 'eat', 'interrupt', 'glab'].forEach(id => { $(id).hidden = true; });
@@ -1718,7 +1724,25 @@ async function boot() {
     $('hScore').textContent = st.wakeups;
     const qs = Object.values(S.score), right = qs.filter(q => q.first === 'best').length;
     const hintN = S.trace.filter(t => t.event.startsWith('看提示')).length, packN = S.trace.filter(t => t.event === '打開小背包').length;
-    $('hLearn').innerHTML = `<b>學習紀錄</b>：作答 ${qs.length} 題，第一次就選最佳 ${right} 題（${qs.length ? Math.round(right / qs.length * 100) : 0}%）；自己點開提示 ${hintN} 次；翻小背包 ${packN} 次，共 ${Math.round(S.packSec)} 秒。`;
+    // knowledge points: a question counts once, by its first answer; a weak point is one with any
+    // question not answered best on the first try, and it points back to the handout
+    const kpRes = (NIGHT.kps || []).map(k => {
+      const mine = qs.filter(q => q.kp.includes(k.id)), ok = mine.filter(q => q.first === 'best').length;
+      return { ...k, n: mine.length, ok, status: !mine.length ? '未作答' : ok === mine.length ? '掌握' : ok ? '需加強' : '待補強' };
+    });
+    const weak = kpRes.filter(k => k.status === '需加強' || k.status === '待補強'), none = kpRes.filter(k => k.status === '未作答');
+    S.kpRes = kpRes;
+    $('hLearn').innerHTML = `<b>學習紀錄</b>：作答 ${qs.length} 題，第一次就選最佳 ${right} 題（${qs.length ? Math.round(right / qs.length * 100) : 0}%）；自己點開提示 ${hintN} 次；翻小背包 ${packN} 次，共 ${Math.round(S.packSec)} 秒。`
+      + `<span class="kp-head">知識點（共 ${kpRes.length} 個，掌握 ${kpRes.filter(k => k.status === '掌握').length} 個）</span>`
+      + (weak.length ? `<ul class="kp-weak">${weak.map(k => `<li><b>${k.id} ${esc(k.name)}</b>：${k.n} 題答對 ${k.ok} 題 → 回看${esc(k.ref)}</li>`).join('')}</ul>` : '<span class="kp-ok">每個作答過的知識點第一次就答對了！</span>')
+      + (none.length ? `<small class="kp-none">還沒作答到：${none.map(k => `${k.id} ${esc(k.name)}`).join('、')}</small>` : '');
+    const tA = S.tests.A, tB = S.tests.B;
+    kpRes.forEach(k => { k.pre = tA?.byKp[k.id] ?? null; k.post = tB?.byKp[k.id] ?? null; });
+    const mark = v => v == null ? '·' : v ? '✓' : '✗';
+    $('hLearn').innerHTML += `<span class="kp-head">前測 ${tA ? tA.score : '—'}／${TESTS.A.length} → 後測 ${tB.score}／${TESTS.B.length}</span>`
+      + `<table class="kp-table"><tr><th>知識點</th><th>前測</th><th>遊戲</th><th>後測</th></tr>${kpRes.map(k => `<tr><td>${k.id} ${esc(k.name)}</td><td>${mark(k.pre)}</td><td>${k.n ? `${k.ok}/${k.n}` : '·'}</td><td>${mark(k.post)}</td></tr>`).join('')}</table>`;
+    trace({ event: '前後測總分', grade: '', note: `前測 ${tA ? tA.score : ''}／${TESTS.A.length}；後測 ${tB.score}／${TESTS.B.length}` });
+    kpRes.forEach(k => trace({ event: '知識點結果', kp: `${k.id} ${k.name}`, grade: '', note: `${k.status}｜${k.n} 題答對 ${k.ok} 題｜${k.ref}` }));
     trace({ event: '交班結算', note: `作答${qs.length}題，首答最佳${right}題，提示${hintN}次，背包${packN}次/${Math.round(S.packSec)}秒；穩住${seen.length}/${tonight.length}床`, grade: '' });
     $('hPgy').src = ME(all && !S.collapsed ? 'survived' : 'sleepy');
     $('hBadge').textContent = `稱號：${S.collapsed ? '累倒在護理站的夜班護理師' : !all ? '還在值班的人' : S.pretries ? '跌倒了再站起來的夜班護理師' : '一個人撐住整排病人的夜班護理師'}`;
@@ -1728,6 +1752,53 @@ async function boot() {
       : '一晚的電話，大部分是小事。可是接起來之前，你沒辦法知道哪一通是真的危險，所以每一通都得醒來、聽完、判斷。你判斷得越準，病人越安全，你也越有時間喘口氣。';
     S.result = `我在《${GAME.title}》${GAME.edition}值了一晚${SHIFT_NAME[S.shift]}：穩住 ${seen.length}/${tonight.length} 床，被電話吵醒 ${st.wakeups} 次，其中 ${S.trivial || 0} 通其實電話講就好${S.collapsed ? `，${fmt(S.t)} 累倒了` : ''}。`;
     $('handover').hidden = false;
+    uploadNight();
+  }
+  // ---------- send the night to the teacher's sheet ----------
+  // A plain-text POST with no-cors: Apps Script accepts it without a preflight, and the page
+  // cannot read the answer, so it says 「已送出」 and keeps the download as the fallback.
+  function uploadNight() {
+    const el = $('hUpload');
+    if (!UPLOAD_URL) { el.textContent = '這個版本沒有設定自動回傳，請按「下載作答歷程」把檔案交給老師。'; return; }
+    const tA = S.tests.A, tB = S.tests.B, qs = Object.values(S.score);
+    const payload = { session: S.session, student: S.nick, night: NIGHT.title, shift: SHIFT_NAME[S.shift], sentAt: new Date().toISOString(),
+      summary: { pre: tA?.score ?? '', post: tB.score, items: TESTS.A.length, questions: qs.length, firstBest: qs.filter(q => q.first === 'best').length,
+        hints: S.trace.filter(t => t.event === '看提示').length, packs: S.trace.filter(t => t.event === '打開小背包').length, packSec: Math.round(S.packSec), retries: S.pretries || 0 },
+      tests: ['A', 'B'].flatMap(f => (S.tests[f]?.items || []).map(i => ({ form: f === 'A' ? '前測A' : '後測B', ...i }))),
+      questions: qs.map(q => ({ bed: q.bed.slice(-3), step: q.step, question: q.question, kp: q.kp.join('、'), first: GRADE_ZH[q.first], choice: q.firstChoice, hints: q.hints, tries: q.tries })),
+      kps: (S.kpRes || []).map(k => ({ id: k.id, name: k.name, status: k.status, n: k.n, ok: k.ok, pre: k.pre == null ? '' : k.pre ? 1 : 0, post: k.post == null ? '' : k.post ? 1 : 0 })),
+      trace: S.trace };
+    el.textContent = '正在把紀錄送給老師…';
+    fetch(UPLOAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(() => { el.textContent = '✓ 紀錄已送出給老師。保險起見，也可以再下載一份。'; trace({ event: '自動回傳', note: '已送出' }); })
+      .catch(() => { el.textContent = '紀錄沒有送出去（可能是網路問題），請按「下載作答歷程」把檔案交給老師。'; });
+  }
+  // ---------- pre- and post-test ----------
+  // One question per knowledge point, no feedback; the answers go into the trace and the summary.
+  function openTest(form, done) {
+    const items = TESTS[form], name = form === 'A' ? '前測' : '後測';
+    S.testOpen = true;
+    const order = items.map(it => pickN(it.o.map((_, i) => i), it.o.length));
+    $('testTitle').textContent = `${NIGHT.title} · ${name}（${items.length} 題）`;
+    $('testIntro').textContent = form === 'A' ? '開始值班前，先看看你現在會多少。不會的就憑直覺選，這份不算成績，也不會告訴你答案。' : '值完班了，再做一次看看。題目和前測不一樣，但考的是同樣的重點。做完就能看到你的學習紀錄。';
+    $('testBody').innerHTML = items.map((it, qi) => `<fieldset class="tq" data-q="${qi}"><legend>${qi + 1}. ${esc(it.q)}</legend>${order[qi].map((oi, k) =>
+      `<label><input type="radio" name="tq${qi}" value="${oi}"><span>(${'ABCD'[k]}) ${esc(it.o[oi])}</span></label>`).join('')}</fieldset>`).join('');
+    $('testMsg').textContent = '';
+    $('test').hidden = false; $('test').querySelector('.testcard').scrollTop = 0;
+    const t0 = performance.now();
+    $('testGo').onclick = () => {
+      const picks = items.map((_, qi) => document.querySelector(`input[name="tq${qi}"]:checked`));
+      const miss = picks.findIndex(x => !x);
+      if (miss >= 0) { $('testMsg').textContent = `第 ${miss + 1} 題還沒選。`; document.querySelector(`.tq[data-q="${miss}"]`).scrollIntoView({ block: 'center' }); return; }
+      const res = items.map((it, qi) => { const oi = Number(picks[qi].value); return { kp: it.kp, q: it.q, choice: it.o[oi], correct: oi === 0 }; });
+      const score = res.filter(x => x.correct).length;
+      S.tests = S.tests || {};
+      S.tests[form] = { score, items: res, sec: Math.round((performance.now() - t0) / 1000), byKp: Object.fromEntries(res.map(x => [x.kp, x.correct])) };
+      res.forEach(x => trace({ event: `${name}作答`, kp: `${x.kp} ${KP[x.kp]?.name || ''}`, question: x.q, choice: x.choice, grade: x.correct ? 'best' : 'bad', note: '' }));
+      trace({ event: `${name}完成`, note: `${score}／${items.length}，${S.tests[form].sec} 秒` });
+      $('test').hidden = true; S.testOpen = false;
+      done();
+    };
   }
 
   // ---------- ending ----------
@@ -1891,7 +1962,7 @@ async function boot() {
     players.m.visible = k === 'm'; players.f.visible = k === 'f';
     player = players[k]; playerSit = sitters[k];
     $('start').hidden = true;
-    showBrief();
+    openTest('A', showBrief);
   }));
 
   // ---------- 17:00 handover ----------
@@ -1942,6 +2013,7 @@ async function boot() {
     if (typing(e)) { if (e.key === 'Escape') { e.target.blur(); frame.focus(); } return; }
     const k = e.key.toLowerCase();
     if (!$('share').hidden) { if (k === 'escape') { e.preventDefault(); $('share').hidden = true; } return; }
+    if (!$('test').hidden) return;
     if (!$('pack').hidden) { if (k === 'escape' || k === 'b') { e.preventDefault(); closePack(); } return; }
     if (k === 'b' && !e.repeat) { e.preventDefault(); openPack(); return; }
     if (S.ended && k === 's' && !e.repeat && !$('handover').hidden) { e.preventDefault(); openShare(); return; }
@@ -2047,8 +2119,8 @@ async function boot() {
   ['btnPack', 'pcPack', 'briefPack'].forEach(id => $(id)?.addEventListener('click', openPack));
   $('packClose').addEventListener('click', closePack);
   // ---------- download the trace ----------
-  const COLS = [['seq', '序號'], ['real', '真實時間'], ['game', '遊戲時間'], ['bed', '床號'], ['patient', '病人'], ['scaffold', '鷹架'],
-    ['event', '事件'], ['step', '題目代號'], ['question', '題目'], ['choice', '選擇'], ['grade_zh', '判定'], ['first', '首次作答'], ['hints', '已看提示數'], ['note', '說明']];
+  const COLS = [['seq', '序號'], ['student', '學生'], ['real', '真實時間'], ['game', '遊戲時間'], ['bed', '床號'], ['patient', '病人'], ['scaffold', '鷹架'],
+    ['event', '事件'], ['step', '題目代號'], ['question', '題目'], ['kp', '知識點'], ['choice', '選擇'], ['grade_zh', '判定'], ['first', '首次作答'], ['hints', '已看提示數'], ['note', '說明']];
   function saveFile(name, text, type) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
@@ -2061,7 +2133,7 @@ async function boot() {
     saveFile(`${fileStem()}.csv`, csv, 'text/csv;charset=utf-8');
   });
   $('hJson').addEventListener('click', () => saveFile(`${fileStem()}.json`, JSON.stringify({ night: NIGHT.title, student: S.nick, shift: SHIFT_NAME[S.shift],
-    summary: $('hLearn').textContent, questions: Object.values(S.score), trace: S.trace }, null, 2), 'application/json'));
+    summary: $('hLearn').textContent, knowledge: S.kpRes || [], questions: Object.values(S.score), trace: S.trace }, null, 2), 'application/json'));
   $('pauseGo').addEventListener('click', () => setPaused(false));
   // a hidden tab draws no frames anyway; coming back to it paused gives the player a moment
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') setPaused(true); });

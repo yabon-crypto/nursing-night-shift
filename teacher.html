@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>護理夜班闖關 · 教師彙整</title>
+<link rel="icon" href="data:,">
+<style>
+  /* Teacher's page: drop in the students' trace files, read the class by knowledge point. Nothing leaves this browser. */
+  :root {
+    --bg: #f5f7f9; --panel: #ffffff; --fg: #18232e; --muted: #5d6b78; --line: #dde3e9;
+    --accent: #0f8f80; --good: #1f8a4c; --mid: #c98a0b; --bad: #c8372d; --chip: #eef3f6;
+    --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0d141b; --panel: #15202b; --fg: #e6edf3; --muted: #94a3b2; --line: #263442;
+    --accent: #45e3cc; --good: #4fcf86; --mid: #f0b84a; --bad: #ff6b5e; --chip: #1d2b38; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #0d141b; --panel: #15202b; --fg: #e6edf3; --muted: #94a3b2; --line: #263442;
+    --accent: #45e3cc; --good: #4fcf86; --mid: #f0b84a; --bad: #ff6b5e; --chip: #1d2b38; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--font); }
+  main { max-width: 1100px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+  h1 { margin: 0; font-size: 24px; text-wrap: balance; }
+  h2 { margin: 0 0 10px; font-size: 18px; }
+  p { margin: 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+  .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 22px; text-align: center; display: grid; gap: 8px; }
+  .drop.over { border-color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+  button, .file { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; }
+  button.go, .file { background: var(--accent); color: #fff; border-color: transparent; }
+  :root:not([data-theme="light"]) button.go { color: #062a25; }
+  button:focus-visible, .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stat { background: var(--chip); border-radius: 8px; padding: 8px 14px; min-width: 120px; }
+  .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { position: relative; height: 8px; width: 120px; background: var(--chip); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .good { background: var(--good); } .mid { background: var(--mid); } .bad { background: var(--bad); } .na { background: var(--muted); }
+  .heat td { text-align: center; font-weight: 700; }
+  .heat td:first-child { text-align: left; font-weight: 400; white-space: nowrap; }
+  .heat th { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; height: 150px; }
+  .c-good { color: var(--good); } .c-mid { color: var(--mid); } .c-bad { color: var(--bad); } .c-na { color: var(--muted); }
+  ul.files { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>護理夜班闖關 · 教師彙整</h1>
+    <p class="muted">把學生下載的作答歷程（.csv 或 .json）一次拖進來，依知識點看全班哪裡卡住。檔案只在這個瀏覽器裡計算，不會上傳。</p>
+  </header>
+
+  <section class="drop" id="drop">
+    <p>把多個學生的作答歷程拖到這裡</p>
+    <div class="row">
+      <label class="file">選擇檔案<input id="pick" type="file" accept=".csv,.json" multiple></label>
+      <button type="button" id="clear">清除</button>
+      <button type="button" id="export" disabled>下載彙整（Excel）</button>
+    </div>
+    <ul class="files" id="files"></ul>
+  </section>
+
+  <section id="empty"><p class="muted">還沒有資料。學生在遊戲結算頁按「下載作答歷程（Excel）」得到的檔案，就是這裡要的檔案。</p></section>
+
+  <section id="overview" hidden>
+    <h2>全班概況</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section id="kpSec" hidden>
+    <h2>知識點：全班第一次作答正確率</h2>
+    <p class="muted">每位學生每題只算第一次作答。正確率由低到高排，最需要回頭講的在最上面。</p>
+    <div class="scroll"><table id="kpTable"></table></div>
+  </section>
+
+  <section id="heatSec" hidden>
+    <h2>學生 × 知識點</h2>
+    <p class="muted"><span class="c-good">✓</span> 全部第一次答對　<span class="c-mid">△</span> 部分答對　<span class="c-bad">✗</span> 都沒答對　<span class="c-na">·</span> 沒作答到</p>
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+  </section>
+
+  <section id="qSec" hidden>
+    <h2>每一題</h2>
+    <div class="scroll"><table id="qTable"></table></div>
+  </section>
+
+  <section id="stuSec" hidden>
+    <h2>每位學生</h2>
+    <div class="scroll"><table id="stuTable"></table></div>
+  </section>
+</main>
+<script type="module">
+import { NIGHT } from './game/public-cases.js';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KPS = NIGHT.kps || [];
+const files = new Map();   // file name -> rows
+
+// a small CSV reader: quoted fields, doubled quotes, CRLF, a BOM
+function parseCsv(text) {
+  text = text.replace(/^﻿/, '');
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
+// JSON exports carry the same rows under trace, with English keys
+const J = { seq: '序號', student: '學生', real: '真實時間', game: '遊戲時間', bed: '床號', patient: '病人', scaffold: '鷹架', event: '事件',
+  step: '題目代號', question: '題目', kp: '知識點', choice: '選擇', grade_zh: '判定', first: '首次作答', hints: '已看提示數', note: '說明' };
+function fromJson(text) {
+  const d = JSON.parse(text);
+  return (d.trace || []).map(t => Object.fromEntries(Object.entries(J).map(([k, zh]) => [zh, t[k] ?? (k === 'student' ? d.student : '')])));
+}
+async function addFiles(list) {
+  for (const file of list) {
+    try {
+      const text = await file.text();
+      const rows = file.name.toLowerCase().endsWith('.json') ? fromJson(text) : parseCsv(text);
+      if (!rows.length || !('事件' in rows[0])) throw new Error('不是作答歷程');
+      files.set(file.name, rows);
+    } catch (e) { files.set(file.name, { error: e.message }); }
+  }
+  render();
+}
+
+function studentOf(rows) {
+  const named = rows.find(r => r['學生']);
+  if (named) return named['學生'];
+  const start = rows.find(r => r['事件'] === '開始');
+  return start ? start['說明'].split('｜')[0] : '（未具名）';
+}
+const kpIds = s => (s || '').split('；').map(x => x.trim().split(' ')[0]).filter(Boolean);
+
+function analyse() {
+  const students = new Map();   // name -> { qs: Map(key -> first answer), hints, packs, packSec }
+  for (const [, rows] of files) {
+    if (rows.error) continue;
+    const name = studentOf(rows);
+    const st = students.get(name) || { name, qs: new Map(), hints: 0, packs: 0, packSec: 0, files: 0 };
+    st.files++;
+    for (const r of rows) {
+      const ev = r['事件'];
+      if (ev === '作答' && r['知識點']) {
+        const key = `${r['床號'].slice(-3)}｜${r['題目代號']}`;
+        if (!st.qs.has(key)) st.qs.set(key, { key, bed: r['床號'].slice(-3), step: r['題目代號'], question: r['題目'], kp: kpIds(r['知識點']), grade: r['判定'], choice: r['選擇'] });
+      } else if (ev === '看提示') st.hints++;
+      else if (ev === '打開小背包') st.packs++;
+      else if (ev === '關上小背包') st.packSec += parseInt(r['說明']) || 0;
+    }
+    students.set(name, st);
+  }
+  const list = [...students.values()];
+  const kp = KPS.map(k => {
+    let n = 0, ok = 0; const wrong = new Map(), who = new Set();
+    const per = new Map();
+    for (const s of list) {
+      const mine = [...s.qs.values()].filter(q => q.kp.includes(k.id));
+      if (!mine.length) { per.set(s.name, null); continue; }
+      const good = mine.filter(q => q.grade === '最佳').length;
+      per.set(s.name, good === mine.length ? 'good' : good ? 'mid' : 'bad');
+      who.add(s.name); n += mine.length; ok += good;
+      mine.filter(q => q.grade !== '最佳').forEach(q => wrong.set(q.choice, (wrong.get(q.choice) || 0) + 1));
+    }
+    const top = [...wrong.entries()].sort((a, b) => b[1] - a[1])[0];
+    return { ...k, students: who.size, n, ok, rate: n ? ok / n : null, top, per };
+  });
+  const qmap = new Map();
+  for (const s of list) for (const q of s.qs.values()) {
+    const e = qmap.get(q.key) || { ...q, n: 0, ok: 0, wrong: new Map() };
+    e.n++; if (q.grade === '最佳') e.ok++; else e.wrong.set(q.choice, (e.wrong.get(q.choice) || 0) + 1);
+    qmap.set(q.key, e);
+  }
+  return { list, kp, qs: [...qmap.values()].sort((a, b) => a.ok / a.n - b.ok / b.n) };
+}
+const pct = r => r == null ? '—' : `${Math.round(r * 100)}%`;
+const level = r => r == null ? 'na' : r >= 0.8 ? 'good' : r >= 0.5 ? 'mid' : 'bad';
+const LV = { good: '掌握', mid: '需加強', bad: '待補強', na: '無資料' };
+const bar = r => `<div class="bar"><i class="${level(r)}" style="width:${Math.round((r ?? 0) * 100)}%"></i></div>`;
+
+let last = null;
+function render() {
+  $('files').innerHTML = [...files].map(([n, rows]) => `<li>${esc(n)}${rows.error ? `：讀不到（${esc(rows.error)}）` : `：${rows.length} 筆`}</li>`).join('');
+  const a = analyse(); last = a;
+  const has = a.list.length > 0;
+  ['overview', 'kpSec', 'heatSec', 'qSec', 'stuSec'].forEach(id => { $(id).hidden = !has; });
+  $('empty').hidden = has; $('export').disabled = !has;
+  if (!has) return;
+  const allQ = a.list.flatMap(s => [...s.qs.values()]), allOk = allQ.filter(q => q.grade === '最佳').length;
+  const worst = a.kp.filter(k => k.rate != null).sort((x, y) => x.rate - y.rate)[0];
+  $('stats').innerHTML = [['學生', a.list.length, '人'], ['作答題次', allQ.length, '題'], ['第一次答對', pct(allQ.length ? allOk / allQ.length : null), ''],
+    ['最需要加強', worst ? worst.id : '—', worst ? worst.name : '']]
+    .map(([k, v, u]) => `<div class="stat"><small class="muted">${k}</small><b>${esc(v)}</b><small class="muted">${esc(u)}</small></div>`).join('');
+  const kpSorted = [...a.kp].sort((x, y) => (x.rate ?? 2) - (y.rate ?? 2));
+  $('kpTable').innerHTML = '<tr><th>知識點</th><th>作答學生</th><th>第一次正確率</th><th>狀態</th><th>最常見的錯誤選擇</th><th>講義段落</th></tr>'
+    + kpSorted.map(k => `<tr><td><b>${k.id}</b> ${esc(k.name)}</td><td class="num">${k.students}</td><td class="num">${pct(k.rate)}（${k.ok}/${k.n}）${bar(k.rate)}</td>
+      <td><span class="pill ${level(k.rate)}">${LV[level(k.rate)]}</span></td><td>${k.top ? `${esc(k.top[0])}（${k.top[1]} 次）` : '—'}</td><td>${esc(k.ref)}</td></tr>`).join('');
+  const sym = { good: ['✓', 'c-good'], mid: ['△', 'c-mid'], bad: ['✗', 'c-bad'] };
+  $('heat').innerHTML = `<tr><th>學生</th>${a.kp.map(k => `<th title="${esc(k.name)}">${k.id} ${esc(k.name)}</th>`).join('')}</tr>`
+    + a.list.map(s => `<tr><td>${esc(s.name)}</td>${a.kp.map(k => { const v = k.per.get(s.name); const [t, c] = v ? sym[v] : ['·', 'c-na']; return `<td class="${c}">${t}</td>`; }).join('')}</tr>`).join('');
+  $('qTable').innerHTML = '<tr><th>床／題</th><th>題目</th><th>知識點</th><th>作答</th><th>第一次正確率</th><th>最常見的錯誤選擇</th></tr>'
+    + a.qs.map(q => { const r = q.ok / q.n, top = [...q.wrong.entries()].sort((x, y) => y[1] - x[1])[0];
+      return `<tr><td class="num">${esc(q.bed)}／${esc(q.step)}</td><td>${esc(q.question)}</td><td>${q.kp.join('、')}</td><td class="num">${q.n}</td><td class="num">${pct(r)}${bar(r)}</td><td>${top ? `${esc(top[0])}（${top[1]}）` : '—'}</td></tr>`; }).join('');
+  $('stuTable').innerHTML = '<tr><th>學生</th><th>作答題數</th><th>第一次正確率</th><th>點提示</th><th>小背包</th><th>需加強的知識點</th></tr>'
+    + a.list.map(s => { const qs = [...s.qs.values()], ok = qs.filter(q => q.grade === '最佳').length, r = qs.length ? ok / qs.length : null;
+      const weak = a.kp.filter(k => ['mid', 'bad'].includes(k.per.get(s.name))).map(k => `${k.id} ${k.name}`);
+      return `<tr><td>${esc(s.name)}</td><td class="num">${qs.length}</td><td class="num">${pct(r)}${bar(r)}</td><td class="num">${s.hints} 次</td><td class="num">${s.packs} 次／${s.packSec} 秒</td><td>${esc(weak.join('、') || '—')}</td></tr>`; }).join('');
+}
+
+function exportCsv() {
+  if (!last) return;
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, line = a => a.map(q).join(',');
+  const out = [line(['【知識點彙整】']), line(['知識點', '名稱', '作答學生', '題次', '第一次答對', '正確率', '最常見的錯誤選擇', '講義段落']),
+    ...last.kp.map(k => line([k.id, k.name, k.students, k.n, k.ok, pct(k.rate), k.top ? `${k.top[0]}（${k.top[1]}）` : '', k.ref])), '',
+    line(['【學生 × 知識點】（✓ 全對 △ 部分 ✗ 都錯 · 未作答）']), line(['學生', ...last.kp.map(k => `${k.id} ${k.name}`)]),
+    ...last.list.map(s => line([s.name, ...last.kp.map(k => ({ good: '✓', mid: '△', bad: '✗' })[k.per.get(s.name)] || '·')])), '',
+    line(['【每一題】']), line(['床號', '題目代號', '題目', '知識點', '作答人數', '第一次正確率']),
+    ...last.qs.map(x => line([x.bed, x.step, x.question, x.kp.join('、'), x.n, pct(x.ok / x.n)]))];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + out.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = `${NIGHT.title}_全班彙整_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+$('pick').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('clear').addEventListener('click', () => { files.clear(); render(); });
+$('export').addEventListener('click', exportCsv);
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+document.title = `${NIGHT.title} · 教師彙整`;
+document.querySelector('h1').textContent = `護理夜班闖關 · ${NIGHT.title} · 教師彙整`;
+render();
+</script>
+</body>
+</html>

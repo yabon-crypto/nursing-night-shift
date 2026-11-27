@@ -172,7 +172,7 @@ if (!slotsSrc) throw new Error('game.js 裡找不到 NIGHT_SLOTS');
 const NIGHT_SLOTS = Function(`return ${slotsSrc[1]};`)();
 const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 function draw(shift) {
-  const want = (shift === 'hard' ? 6 : 4) + Math.floor(Math.random() * 3);
+  const want = PUBLIC_CASES.length;
   const left = shuffle(PUBLIC_CASES), filled = [];
   for (const slot of NIGHT_SLOTS) {
     if (filled.length >= want) break;
