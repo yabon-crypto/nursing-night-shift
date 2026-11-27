@@ -39,6 +39,7 @@ export const NIGHTS = [
   { id: 'ear', week: '15', course: '內外科護理學(2)', title: '耳科夜', unit: '耳部疾病與護理' },
   { id: 'ent', week: '16', course: '內外科護理學(2)', title: '鼻喉夜', unit: '鼻部及喉部疾病與護理' },
   { id: 'neuro', week: '17', course: '內外科護理學(2)', title: '神經評估與癲癇夜', unit: '神經系統：緒論、評估、常見問題、癲癇' },
+  { id: 'neurotx', week: '18', course: '內外科護理學(2)', title: '頭傷脊髓夜', unit: '神經系統：頭部創傷、腦手術、脊髓損傷、椎間盤、腦瘤' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
