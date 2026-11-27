@@ -1755,8 +1755,9 @@ async function boot() {
     uploadNight();
   }
   // ---------- send the night to the teacher's sheet ----------
-  // A plain-text POST with no-cors: Apps Script accepts it without a preflight, and the page
-  // cannot read the answer, so it says 「已送出」 and keeps the download as the fallback.
+  // A plain-text POST needs no preflight. Apps Script answers with CORS headers, so the page reads
+  // {ok} and tells the student whether the sheet really took it; if the answer can't be read,
+  // it falls back to a blind no-cors send and keeps the download as the backup.
   function uploadNight() {
     const el = $('hUpload');
     if (!UPLOAD_URL) { el.textContent = '這個版本沒有設定自動回傳，請按「下載作答歷程」把檔案交給老師。'; return; }
@@ -1769,9 +1770,14 @@ async function boot() {
       kps: (S.kpRes || []).map(k => ({ id: k.id, name: k.name, status: k.status, n: k.n, ok: k.ok, pre: k.pre == null ? '' : k.pre ? 1 : 0, post: k.post == null ? '' : k.post ? 1 : 0 })),
       trace: S.trace };
     el.textContent = '正在把紀錄送給老師…';
-    fetch(UPLOAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-      .then(() => { el.textContent = '✓ 紀錄已送出給老師。保險起見，也可以再下載一份。'; trace({ event: '自動回傳', note: '已送出' }); })
-      .catch(() => { el.textContent = '紀錄沒有送出去（可能是網路問題），請按「下載作答歷程」把檔案交給老師。'; });
+    const body = JSON.stringify(payload), opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body };
+    const fail = why => { el.textContent = '紀錄沒有送進老師的試算表，請按「下載作答歷程」把檔案交給老師。'; trace({ event: '自動回傳', note: '失敗：' + why }); };
+    fetch(UPLOAD_URL, opts).then(r => r.json()).then(j => {
+      if (j && j.ok) { el.textContent = '✓ 紀錄已送進老師的試算表。保險起見，也可以再下載一份。'; trace({ event: '自動回傳', note: '已寫入' }); }
+      else fail(j && j.error || '回傳程式出錯');
+    }).catch(() => fetch(UPLOAD_URL, { ...opts, mode: 'no-cors' })
+      .then(() => { el.textContent = '✓ 紀錄已送出給老師。保險起見，也可以再下載一份。'; trace({ event: '自動回傳', note: '已送出（無法確認）' }); })
+      .catch(() => fail('網路')));
   }
   // ---------- pre- and post-test ----------
   // One question per knowledge point, no feedback; the answers go into the trace and the summary.
