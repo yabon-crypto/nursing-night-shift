@@ -26,6 +26,7 @@ export const NIGHTS = [
   { id: 'breast', week: '02', course: '內外科護理學(2)', title: '乳癌夜', unit: '乳癌之護理（自學）' },
   { id: 'respexam', week: '03', course: '內外科護理學(2)', title: '呼吸評估夜', unit: '呼吸系統：緒論、評估與常見治療' },
   { id: 'airway', week: '04', course: '內外科護理學(2)', title: '呼吸道病變夜', unit: '呼吸系統：呼吸道病變' },
+  { id: 'lung', week: '05', course: '內外科護理學(2)', title: '肺實質病變夜', unit: '呼吸系統：肺實質、胸廓與血管性病變' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
