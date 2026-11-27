@@ -35,6 +35,7 @@ export const NIGHTS = [
   { id: 'urology', week: '11', course: '內外科護理學(2)', title: '泌尿感染腫瘤夜', unit: '泌尿系統：緒論、評估、感染、腫瘤、尿失禁' },
   { id: 'renal', week: '12', course: '內外科護理學(2)', title: '阻塞與腎衰竭夜', unit: '泌尿系統：阻塞性疾病與腎衰竭' },
   { id: 'dialysis', week: '13', course: '內外科護理學(2)', title: '腎臟替代治療夜', unit: '泌尿系統：腎臟替代治療' },
+  { id: 'eye', week: '14', course: '內外科護理學(2)', title: '眼科夜', unit: '眼部疾病與護理' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
