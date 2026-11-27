@@ -9,6 +9,7 @@ export const NIGHTS = [
   { id: 'cardexam', week: '06', course: '內外科護理學(1)', title: '心臟評估夜', unit: '心臟的構造、生理與評估檢查' },
   { id: 'hf', week: '07', course: '內外科護理學(1)', title: '心衰竭夜', unit: '心衰竭' },
   { id: 'arrhythmia', week: '08', course: '內外科護理學(1)', title: '心律不整夜', unit: '心律不整' },
+  { id: 'cad', week: '09', course: '內外科護理學(1)', title: '冠心病夜', unit: '冠狀動脈疾病 CAD' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
