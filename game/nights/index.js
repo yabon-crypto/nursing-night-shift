@@ -29,6 +29,7 @@ export const NIGHTS = [
   { id: 'lung', week: '05', course: '內外科護理學(2)', title: '肺實質病變夜', unit: '呼吸系統：肺實質、胸廓與血管性病變' },
   { id: 'pleura', week: '06', course: '內外科護理學(2)', title: '肋膜病變夜', unit: '呼吸系統：肋膜病變與環境肺病' },
   { id: 'immuno', week: '07', course: '內外科護理學(2)', title: '免疫過敏夜', unit: '免疫系統：緒論與過敏反應' },
+  { id: 'autoimm', week: '08', course: '內外科護理學(2)', title: '自體免疫與移植夜', unit: '免疫系統：SLE、AIDS、RA、移植免疫' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
