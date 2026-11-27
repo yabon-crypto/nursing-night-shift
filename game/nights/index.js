@@ -33,6 +33,7 @@ export const NIGHTS = [
   { id: 'fracture', week: '09', course: '內外科護理學(2)', title: '骨折創傷夜', unit: '肌肉骨骼：緒論、創傷與骨髓炎' },
   { id: 'joint', week: '10', course: '內外科護理學(2)', title: '關節骨骼病變夜', unit: '肌肉骨骼：退化性關節炎、痛風、骨質疏鬆、骨腫瘤' },
   { id: 'urology', week: '11', course: '內外科護理學(2)', title: '泌尿感染腫瘤夜', unit: '泌尿系統：緒論、評估、感染、腫瘤、尿失禁' },
+  { id: 'renal', week: '12', course: '內外科護理學(2)', title: '阻塞與腎衰竭夜', unit: '泌尿系統：阻塞性疾病與腎衰竭' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
