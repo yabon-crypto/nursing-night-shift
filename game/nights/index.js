@@ -31,6 +31,7 @@ export const NIGHTS = [
   { id: 'immuno', week: '07', course: '內外科護理學(2)', title: '免疫過敏夜', unit: '免疫系統：緒論與過敏反應' },
   { id: 'autoimm', week: '08', course: '內外科護理學(2)', title: '自體免疫與移植夜', unit: '免疫系統：SLE、AIDS、RA、移植免疫' },
   { id: 'fracture', week: '09', course: '內外科護理學(2)', title: '骨折創傷夜', unit: '肌肉骨骼：緒論、創傷與骨髓炎' },
+  { id: 'joint', week: '10', course: '內外科護理學(2)', title: '關節骨骼病變夜', unit: '肌肉骨骼：退化性關節炎、痛風、骨質疏鬆、骨腫瘤' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');
