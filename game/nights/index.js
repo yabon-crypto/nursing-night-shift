@@ -22,6 +22,7 @@ export const NIGHTS = [
   { id: 'adrenal', week: '19', course: '內外科護理學(1)', title: '腎上腺夜', unit: '腎上腺疾病與護理' },
   { id: 'dm', week: '20', course: '內外科護理學(1)', title: '糖尿病夜', unit: '糖尿病與護理' },
   { id: 'blood', week: '21', course: '內外科護理學(1)', title: '血液夜', unit: '血液疾病之護理' },
+  { id: 'skin', week: '01', course: '內外科護理學(2)', title: '皮膚夜', unit: '皮膚系統疾病病人之護理' },
 ];
 export const nightFromUrl = () => {
   const want = new URLSearchParams(location.search).get('night');

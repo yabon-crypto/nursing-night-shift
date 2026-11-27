@@ -27,6 +27,7 @@
 | 19 | 腎上腺夜 | 腎上腺疾病與護理 | `?night=adrenal` |
 | 20 | 糖尿病夜 | 糖尿病與護理 | `?night=dm` |
 | 21 | 血液夜 | 血液疾病之護理 | `?night=blood` |
+| 內外二 01 | 皮膚夜 | 皮膚系統疾病病人之護理 | `?night=skin` |
 
 每晚的資料在 `game/nights/<id>.js`（共用的小事電話、急救流程、ISBAR 在 `common.js`），清單在 `game/nights/index.js`。每晚 5 床：04C 逐步撤除、03C 提示一、06B 提示二（含急救）、07C 提示一、11C 無鷹架；16 個知識點、前測 A 與後測 B 各 16 題。`npm test` 會檢查每一晚的欄位、鷹架提示數、知識點覆蓋與前後測。下方原範本說明提到的 `public-cases.js`，在本專案對應到 `game/nights/` 裡的各晚檔案。
 

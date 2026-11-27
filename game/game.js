@@ -1953,7 +1953,7 @@ async function boot() {
   $('gEyebrow').textContent = `護理夜班闖關 · ${NIGHT.course || '內外科護理學'} · 第 ${NIGHT_INFO.week} 週`;
   $('gTitle').textContent = `${NIGHT.title}，17:00 接班`;
   document.title = `${NIGHT.title} · 護理夜班闖關`;
-  $('gNight').innerHTML = NIGHTS.map(n => `<option value="${n.id}"${n.id === NIGHT_INFO.id ? ' selected' : ''}>第 ${n.week} 週 · ${n.title}（${n.unit}）</option>`).join('');
+  $('gNight').innerHTML = NIGHTS.map(n => `<option value="${n.id}"${n.id === NIGHT_INFO.id ? ' selected' : ''}>${n.course === '內外科護理學(2)' ? '內外二 ' : ''}第 ${n.week} 週 · ${n.title}（${n.unit}）</option>`).join('');
   $('gNight').addEventListener('change', e => { const u = new URL(location.href); u.searchParams.set('night', e.target.value); location.href = u.href; });
   const startHint = (text, err = false) => { $('gHint').hidden = false; $('gHint').textContent = text; $('gHint').classList.toggle('err', err); };
   // the missing-name note goes away as soon as there is a name
