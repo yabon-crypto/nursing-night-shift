@@ -102,7 +102,8 @@
   </section>
 </main>
 <script type="module">
-import { NIGHT } from './game/public-cases.js';
+import { nightFromUrl } from './game/nights/index.js';
+const { NIGHT } = await import(`./game/nights/${nightFromUrl().id}.js`);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const KPS = NIGHT.kps || [];

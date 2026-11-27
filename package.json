@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node tools/serve.mjs",
-    "test": "node tests/check-data.mjs"
+    "test": "node tests/check-all.mjs"
   },
   "engines": {
     "node": ">=18"

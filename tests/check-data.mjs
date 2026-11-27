@@ -1,4 +1,4 @@
-// npm test: checks game/public-cases.js against what game/game.js can play, without a browser.
+// npm test (tests/check-all.mjs runs this once per night, NIGHT_FILE=game/nights/<id>.js): checks a night against what game/game.js can play, without a browser.
 //
 // A bed with a typo in it (a `next` that names no question, a state the monitor does not know, a
 // room with no bed lamp) loads fine and breaks only when a player reaches that choice, so every
@@ -9,9 +9,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = new URL('..', import.meta.url);
 const read = rel => readFileSync(fileURLToPath(new URL(rel, root)), 'utf8');
-const data = await import(pathToFileURL(fileURLToPath(new URL('game/public-cases.js', root))).href);
+const NIGHT_FILE = process.env.NIGHT_FILE || 'game/nights/pain.js';
+const data = await import(pathToFileURL(fileURLToPath(new URL(NIGHT_FILE, root))).href);
 const game = read('game/game.js'), page = read('index.html');
-const { PUBLIC_CALLS, DEEP_CALLS, DAWN_CALLS, AFTER_PHONE, PUBLIC_CASES, CPR } = data;
+const { PUBLIC_CALLS, DEEP_CALLS, DAWN_CALLS, AFTER_PHONE, PUBLIC_CASES, CPR, NIGHT, BACKPACK, TESTS } = data;
 
 const problems = [];
 const fail = (where, what) => problems.push(`${where}：${what}`);
@@ -27,7 +28,7 @@ if (!casesBlock) throw new Error('game.js 裡找不到 CASES');
 const VISITS = new Set([...casesBlock[1].matchAll(/'(v-[\w-]+)': \{/g)].map(m => m[1]));
 const extraBlock = game.match(/const EXTRA = \{([\s\S]*?)\};/);
 if (!extraBlock) throw new Error('game.js 裡找不到 EXTRA');
-const EXTRA = new Set([...extraBlock[1].matchAll(/(\w+): \[/g)].map(m => m[1]));
+const EXTRA = new Set([...extraBlock[1].matchAll(/(\w+): \[/g)].map(m => m[1]).concat(Object.keys(data.NIGHT?.extras || {})));
 
 // ---------- the small calls ----------
 const smallIds = new Set();
@@ -145,6 +146,31 @@ const rooms = new Map();
 for (const c of PUBLIC_CASES) { if (rooms.has(c.bed)) fail(c.id, `床號 ${c.bed} 和 ${rooms.get(c.bed)} 重複了`); else rooms.set(c.bed, c.id); }
 if (!(CPR.presses > 0 && CPR.slowest < CPR.fastest && CPR.maxGap > 0)) fail('CPR', 'presses、slowest、fastest、maxGap 的數字不合理');
 
+// ---------- knowledge points, backpack, pre/post tests ----------
+const KPS = new Set((NIGHT?.kps || []).map(k => k.id));
+if (!isText(NIGHT?.id) || !isText(NIGHT?.title) || !KPS.size) fail('NIGHT', '要有 id、title 和 kps');
+for (const k of NIGHT?.kps || []) if (!isText(k.name) || !isText(k.ref)) fail(`NIGHT ${k.id}`, '知識點要有 name 和 ref');
+const covered = new Set();
+for (const c of PUBLIC_CASES) for (const [sk, st] of Object.entries(c.steps || {})) {
+  if (['arrest', 'rosc'].includes(sk) && !st.kp) continue;
+  if (!Array.isArray(st.kp) || !st.kp.length) fail(`${c.id} steps.${sk}`, '缺少 kp（這題考哪個知識點）');
+  for (const k of st.kp || []) { if (!KPS.has(k)) fail(`${c.id} steps.${sk}`, `kp '${k}' 不在 NIGHT.kps 裡`); covered.add(k); }
+  // 逐步撤除: the first question gets two hints, the one after it one, then none
+  const second = new Set((c.steps.first?.options || []).map(o => o.next));
+  const needH = c.scaffold === 'fade' ? (sk === 'first' ? 2 : second.has(sk) ? 1 : 0) : ({ h1: 1, h2: 2 }[c.scaffold] || 0);
+  if (needH && (!Array.isArray(st.hints) || st.hints.length < needH)) fail(`${c.id} steps.${sk}`, `scaffold '${c.scaffold}' 的床每題要有 ${needH} 個 hints`);
+}
+for (const k of KPS) if (!covered.has(k)) fail('NIGHT', `知識點 ${k} 沒有任何一題考到`);
+const scaf = new Set(PUBLIC_CASES.map(c => c.scaffold));
+for (const v of ['fade', 'h1', 'h2', 'none']) if (!scaf.has(v)) fail('鷹架', `這一晚沒有 scaffold: '${v}' 的床`);
+if (!BACKPACK?.sections?.length) fail('BACKPACK', '小背包要有 sections');
+for (const f of ['A', 'B']) {
+  const items = TESTS?.[f] || [];
+  const ks = new Set(items.map(i => i.kp));
+  for (const k of KPS) if (!ks.has(k)) fail(`TESTS.${f}`, `沒有考 ${k}`);
+  items.forEach((it, i) => { if (!KPS.has(it.kp) || !isText(it.q) || it.o?.length !== 4 || !it.o.every(isText)) fail(`TESTS.${f}[${i}]`, '要有 kp（在 NIGHT.kps 裡）、q 和四個選項'); });
+}
+
 // ---------- the credit line the license asks for ----------
 if (!/const CREDIT = \{ text: '[^']+', url: 'https?:\/\/[^']+' \}/.test(game)) fail('game.js', 'CREDIT 要有 text 和 url（授權要求保留出處）');
 if ((page.match(/class="credit"/g) || []).length < 2) fail('index.html', '開始畫面和結算畫面都要有 <p class="credit"></p>（授權要求保留出處）');
@@ -153,11 +179,11 @@ if ((page.match(/class="credit"/g) || []).length < 2) fail('index.html', '開始
 const ext = (game.match(/const IMG = n => `assets\/game\/char\/\$\{n\}(\.\w+)`/) || [])[1];
 if (!ext) fail('game.js', '找不到 IMG（立繪的路徑）');
 else {
-  const chatter = read('game/chatter.js'), cases = read('game/public-cases.js');
+  const chatter = read('game/chatter.js'), cases = read(NIGHT_FILE);
   const wanted = new Set([
     ...[game, chatter, page].flatMap(src => [...src.matchAll(/['"/]((?:nurse|chief|akai|azhu)_[a-z_]+)(?:'|"|\.\w+)/g)].map(m => m[1])),
-    ...[...game.matchAll(/\bME\('([a-z_]+)'\)/g)].flatMap(m => [`pgy_m_${m[1]}`, `pgy_f_${m[1]}`]),
-    ...[...page.matchAll(/char\/(pgy_[mf]_[a-z_]+)\./g)].map(m => m[1]),
+    'mascot_happy', 'mascot_think', 'mascot_alert',
+    ...[...page.matchAll(/char\/(mascot_[a-z_]+)\./g)].map(m => m[1]),
     ...[...cases.matchAll(/\bface: '([a-z_]+)'/g), ...casesBlock[1].matchAll(/\bface: '([a-z_]+)'/g)].map(m => `nurse_${m[1]}`),
   ]);
   for (const name of wanted) {
@@ -199,6 +225,4 @@ if (problems.length) {
   console.error(`檢查到 ${problems.length} 個問題：\n` + [...new Set(problems)].map(p => `  ✗ ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`✓ public-cases.js 沒問題：${PUBLIC_CASES.length} 床病人、小事 ${smallIds.size} 通`);
-console.log(`  ${summary.join('；')}`);
-if (PUBLIC_CASES.length < 8) console.log(`  床數比班別想要的少：再加床，晚上就會更忙（大爛班最多排到 8 床）`);
+console.log(`✓ ${NIGHT.title}（${NIGHT_FILE}）沒問題：${PUBLIC_CASES.length} 床、${KPS.size} 個知識點、前後測各 ${TESTS.A.length} 題`);

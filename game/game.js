@@ -1,8 +1,8 @@
 // 我熱愛值班 · 一般民眾版範本
 //
 // A night on call in a 3D ward, 17:00 to 08:00: the phone rings, some calls are small and some
-// are not, and each patient is a short script of choices at the bedside (public-cases.js).
-// Everything clinical a player sees is data in public-cases.js; this file only plays it.
+// are not, and each patient is a short script of choices at the bedside (game/nights/*.js).
+// Everything clinical a player sees is data in game/nights/*.js; this file only plays it.
 //
 // three.js is vendored under game/vendor/ so the page needs nothing from another site.
 import * as THREE from './vendor/three/three.module.js';
@@ -12,7 +12,10 @@ import { RenderPass } from './vendor/three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './vendor/three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from './vendor/three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from './vendor/three/addons/utils/BufferGeometryUtils.js';
-import { PUBLIC_CALLS, DEEP_CALLS, DAWN_CALLS, AFTER_PHONE, PUBLIC_CASES, CPR, NIGHT, BACKPACK, TESTS } from './public-cases.js';
+import { NIGHTS, nightFromUrl } from './nights/index.js';
+// Which night to play comes from the address (?night=surgery); each night is its own data file.
+const NIGHT_INFO = nightFromUrl();
+const { PUBLIC_CALLS, DEEP_CALLS, DAWN_CALLS, AFTER_PHONE, PUBLIC_CASES, CPR, NIGHT, BACKPACK, TESTS } = await import(`./nights/${NIGHT_INFO.id}.js`);
 import { UPLOAD_URL } from './config.js';
 import { CHATTER } from './chatter.js';
 
@@ -31,7 +34,7 @@ const YAW = THREE.MathUtils.degToRad(35), PITCH = THREE.MathUtils.degToRad(40);
 
 // What the game is called, and the line that says what it was made from. A game made from this
 // template keeps CREDIT on its start card and its summary (see README.md, 授權).
-const GAME = { title: '護理夜班闖關', edition: '內外科護理學 · 疼痛夜（樣本）', site: location.host };
+const GAME = { title: '護理夜班闖關', edition: `${NIGHT.course || '內外科護理學'} · ${NIGHT.title}`, site: location.host };
   // who rings the charge nurse: the aide and two nursing students on their practicum
   const ROLE = { 怡君: '照服員', 小雯: '護生', 佳穎: '護生' };
 const CREDIT = { text: '以《我熱愛值班》範本製作', url: 'https://drcharming.net/' };
@@ -231,7 +234,7 @@ async function boot() {
   const ROOMS = Array.from({ length: 12 }, (_, i) => ({ n: wb(String(i + 1).padStart(2, '0')), front: true, x0: XE - (i + 1) * RW }));
   const BED_Z = { true: [9.2, 7.2, 5.2] };   // A by the window, C by the door
   // the rooms whose beds can ring get a call lamp and a wall monitor on every bed; the rest of
-  // the floor sleeps (README.md lists them for public-cases.js)
+  // the floor sleeps (README.md lists them for game/nights/*.js)
   const CASE_ROOMS = ['03', '04', '06', '07', '08', '11'];
   const CASE_BEDS = Object.fromEntries(CASE_ROOMS.flatMap(n => ['A', 'B', 'C'].map(L => [wb(`${n}${L}`), { iv: L !== 'B' }])));
   const HAIRS = ['#d6d6d6', '#b8b8b8', '#3a302b', '#e2e2e2', '#2b2421', '#9a9a9a', '#cfcfcf', '#4a3d36', '#bdbdbd'];
@@ -913,11 +916,13 @@ async function boot() {
   // the portraits: placeholders drawn by tools/make-placeholders.mjs. Put your own art in
   // assets/game/char/ under the same names; if it is .png, change .svg here and in index.html
   const IMG = n => `assets/game/char/${n}.svg`;
-  const ME = e => IMG(`pgy_${S.pgy}_${e}`);
+  // the player is the handout's little nurse: one face for each mood the scenes ask for
+  const MOOD = { neutral: 'happy', confident: 'happy', survived: 'happy', eating: 'happy', nervous: 'alert', scolded: 'alert', sleepy: 'think' };
+  const ME = e => IMG(`mascot_${MOOD[e] || 'happy'}`);
   const activeIds = () => Object.keys(S.calls).filter(id => S.calls[id].state === 'active');
   const preload = () => ['worried', 'panic', 'relieved', 'annoyed', 'thankful', 'sleepy', 'caring', 'stern', 'holding_laugh', 'shocked']
     .map(e => `nurse_${e}`)
-    .concat(['nervous', 'sleepy', 'eating', 'scolded', 'confident', 'survived'].map(e => `pgy_${S.pgy}_${e}`))
+    .concat(['happy', 'think', 'alert'].map(e => `mascot_${e}`))
     .forEach(n => { const i = new Image(); i.src = IMG(n); });
 
   // ---------- markers ----------
@@ -1197,7 +1202,7 @@ async function boot() {
       const value = typeof r.value === 'number' ? String(Math.round(r.value * 1000) / 1000) : r.value;
       tbody.insertAdjacentHTML('beforeend', `<tr class="${r.flag ? `lab-flag-${r.flag.toLowerCase()}` : ''}"><td>${esc(r.label)}</td><td>${esc(value)}${r.flag ? ` ${r.flag}` : ''}</td><td>${esc(r.unit)}</td><td>${esc(r.ref ?? '')}</td></tr>`);
     }
-    // each sheet comes with what the numbers mean (the bed's labs.note in public-cases.js)
+    // each sheet comes with what the numbers mean (the bed's labs.note in game/nights/*.js)
     $('glabNote').hidden = !lab.note; $('glabNote').textContent = lab.note || '';
     $('glab').hidden = false;
     if (S.mode === 'walk') S.mode = 'lab';
@@ -1250,7 +1255,7 @@ async function boot() {
   // order: one interrupts dinner, the others ring through the evening and the night. Between them
   // the phone rings for things that need nobody at the bed -- the point is what it is like to be
   // woken for each of them anyway. A call answered but left waiting too long rings again, worse.
-  // Each bed is a short script of choices (public-cases.js): the wrong choices make the patient
+  // Each bed is a short script of choices (game/nights/*.js): the wrong choices make the patient
   // worse, enough of them stop his heart (or, for a stroke, cost him the window), and chest
   // compressions to the beat are the last chance.
   const PCASE = Object.fromEntries(PUBLIC_CASES.map(c => [c.id, c]));
@@ -1491,7 +1496,7 @@ async function boot() {
   });
   const EXTRA = { sugar: ['血糖', '還沒測'], ekg: ['心電圖', '還沒做'], breath: ['呼吸聲', '還沒聽'], urine: ['尿量', '還沒看'], skin: ['皮膚', '還沒看'],
     head: ['頭部', '還沒看'], fit: ['抽搐', '還沒計時'], temp: ['體溫', '還沒量'], rr: ['呼吸次數', '還沒數'], stool: ['大便', '還沒看'],
-    rhythm: ['心律', '還沒貼 AED'], pain: ['疼痛分數', '還沒評估'] };
+    rhythm: ['心律', '還沒貼 AED'], pain: ['疼痛分數', '還沒評估'], ...(NIGHT.extras || {}) };
   function monitorHtml() {
     const c = C(), st = c.states[PC.state];
     if (st[c.extra] !== undefined) PC.extra = st[c.extra];
@@ -1566,7 +1571,7 @@ async function boot() {
     renderPublicCase();
   });
   // a bed's one blood draw, from the button above or from a choice that draws blood as part of the
-  // care (draw: true in public-cases.js); the report comes LAB_WAIT minutes after the blood was taken
+  // care (draw: true in game/nights/*.js); the report comes LAB_WAIT minutes after the blood was taken
   function publicDraw(at) {
     const c = C();
     if (S.labs.some(l => l.id === PC.id)) return;
@@ -1944,6 +1949,12 @@ async function boot() {
   // the shift picked last time is picked again
   if (store.get(KEYS.shift) === 'hard') document.querySelector('#gShift [value="hard"]').checked = true;
   // the line under the settings only speaks when there is something to say
+  // the start screen names tonight's night and lists the others (one link per week)
+  $('gEyebrow').textContent = `護理夜班闖關 · ${NIGHT.course || '內外科護理學'} · 第 ${NIGHT_INFO.week} 週`;
+  $('gTitle').textContent = `${NIGHT.title}，17:00 接班`;
+  document.title = `${NIGHT.title} · 護理夜班闖關`;
+  $('gNight').innerHTML = NIGHTS.map(n => `<option value="${n.id}"${n.id === NIGHT_INFO.id ? ' selected' : ''}>第 ${n.week} 週 · ${n.title}（${n.unit}）</option>`).join('');
+  $('gNight').addEventListener('change', e => { const u = new URL(location.href); u.searchParams.set('night', e.target.value); location.href = u.href; });
   const startHint = (text, err = false) => { $('gHint').hidden = false; $('gHint').textContent = text; $('gHint').classList.toggle('err', err); };
   // the missing-name note goes away as soon as there is a name
   $('gName').addEventListener('input', () => {
@@ -1977,7 +1988,7 @@ async function boot() {
   // the doctor says they are ready.
   const SURNAMES = ['王', '林', '陳', '黃', '張', '李', '吳', '劉', '蔡', '楊', '許', '鄭', '謝', '郭'];
   // a few quiet beds for the handover sheet; add more and up to five are drawn each night
-  const DECOYS = [
+  const DECOYS = NIGHT.decoys || [
     { who: '伯伯', age: [66, 82], dx: '退化性膝關節炎', lay: '吃 NSAIDs 止痛，提醒飯後吃，注意有沒有黑便。' },
     { who: '先生', age: [32, 58], dx: '脛骨骨折術後第二天', lay: '疼痛 3 分，口服止痛藥按時吃，抬高患肢、冰敷。' },
     { who: '女士', age: [60, 78], dx: '帶狀疱疹後神經痛', lay: '加上抗痙攣劑輔助止痛，晚上睡得比較好了。' },

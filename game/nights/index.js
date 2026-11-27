@@ -1,0 +1,10 @@
+// Every night the game can load, in the order of the course schedule. The start screen lists
+// them; a link with ?night=<id> opens that night directly (one link per week for the class).
+export const NIGHTS = [
+  { id: 'pain', week: '01', course: '內外科護理學(1)', title: '疼痛夜', unit: '疼痛個案的護理' },
+  { id: 'surgery', week: '02', course: '內外科護理學(1)', title: '手術夜', unit: '手術個案的護理' },
+];
+export const nightFromUrl = () => {
+  const want = new URLSearchParams(location.search).get('night');
+  return NIGHTS.find(n => n.id === want) || NIGHTS[0];
+};
