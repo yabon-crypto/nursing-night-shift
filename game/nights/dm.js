@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [INSULIN, SOMOGYI, DKA, FOOT, HHS];
 
 export const BACKPACK = {
   title: '小背包 · 糖尿病重點題本',
-  source: '內容整理自 內外科護理學(1)〈糖尿病與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈糖尿病與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '分類與診斷', items: [
       '一型瘦小免疫壞（沒鑰匙）、二型鎖生鏽；只有胰島素一個降血糖。',

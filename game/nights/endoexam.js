@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [OGTT, URINE, WATER, NODULE, PIT];
 
 export const BACKPACK = {
   title: '小背包 · 內分泌評估重點題本',
-  source: '內容整理自 內外科護理學(1)〈內分泌系統評估、診斷與檢查〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈內分泌系統評估、診斷與檢查〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '基本觀念', items: [
       '國王下令、傳令兵送信、工廠出貨；原發一高一低、續發同高同低。',

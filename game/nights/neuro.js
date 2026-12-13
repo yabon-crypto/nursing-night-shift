@@ -524,7 +524,7 @@ export const PUBLIC_CASES = [MEN, COMA, IICP, SZ, SE];
 
 export const BACKPACK = {
   title: '小背包 · 神經評估與癲癇重點題本',
-  source: '內容整理自 內外科護理學(2)〈神經系統：緒論評估常見問題癲癇〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈神經系統：緒論評估常見問題癲癇〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '評估', items: [
       'GCS 記最佳、≦ 8 昏迷、插管記 E（T）；混亂先失時間定向。',

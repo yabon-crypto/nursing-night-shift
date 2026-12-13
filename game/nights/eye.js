@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [CAT, POAG, PACG, RD, EXT];
 
 export const BACKPACK = {
   title: '小背包 · 眼科重點題本',
-  source: '內容整理自 內外科護理學(2)〈眼部疾病與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈眼部疾病與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '構造、檢查、點藥', items: [
       '房水：睫狀體 → 後房 → 瞳孔 → 前房 → 小樑網 → 許萊姆氏管；眼壓 10～21 mmHg。',

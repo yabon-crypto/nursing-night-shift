@@ -492,7 +492,7 @@ export const PUBLIC_CASES = [BLEED, OP, SEPSIS, CHOKE, HEAT];
 
 export const BACKPACK = {
   title: '小背包 · 急症護理重點題本',
-  source: '內容整理自 內外科護理學(2)〈急症護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈急症護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '急救與檢傷', items: [
       'TTAS：1 立即、2 危急 10、3 緊急 30、4 次緊急 60、5 非緊急 120 分鐘。',

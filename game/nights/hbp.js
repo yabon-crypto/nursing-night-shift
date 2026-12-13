@@ -555,7 +555,7 @@ export const PUBLIC_CASES = [HEPB, GALL, VARICES, CIRRH, PANC];
 
 export const BACKPACK = {
   title: '小背包 · 肝膽胰重點題本',
-  source: '內容整理自 內外科護理學(1)〈肝膽胰疾病與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈肝膽胰疾病與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '黃疸與檢查', items: [
       '溶血性：間接↑、尿膽紅素（－）、深褐便；阻塞性：直接↑、茶色尿、灰白便、全身癢、PT 延長。',

@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [SLE, RA, PCP, HIV, TX];
 
 export const BACKPACK = {
   title: '小背包 · 自體免疫與移植重點題本',
-  source: '內容整理自 內外科護理學(2)〈免疫系統：SLE、AIDS、RA、移植免疫〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈免疫系統：SLE、AIDS、RA、移植免疫〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: 'SLE', items: [
       '第 III 型、育齡女性、不傳染；雌激素、紫外線、Hydralazine、Procainamide 誘發。',
