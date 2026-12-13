@@ -540,7 +540,7 @@ export const PUBLIC_CASES = [DENGUE, CHOLERA, FLU, HANSEN, MEASLES];
 
 export const BACKPACK = {
   title: '小背包 · 傳染病重點題本',
-  source: '內容整理自 內外科護理學(1)〈傳染病病人的護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈傳染病病人的護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '傳染途徑與通報', items: [
       '直接（接觸、飛沫、垂直）；間接（空氣、媒介物、病媒）。',

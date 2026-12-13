@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [ANGINA, STENT, STEMI, MIDAY2, REHAB];
 
 export const BACKPACK = {
   title: '小背包 · 冠心病重點題本',
-  source: '內容整理自 內外科護理學(1)〈冠狀動脈疾病 CAD〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈冠狀動脈疾病 CAD〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '病因與分類', items: [
       '動脈粥狀硬化 → CAD → 心絞痛（暫時缺血）／心肌梗塞（缺血壞死）。',

@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [COPDO2, ATEL, THORA, AIRWAY, PE];
 
 export const BACKPACK = {
   title: '小背包 · 呼吸評估與治療重點題本',
-  source: '內容整理自 內外科護理學(2)〈呼吸系統：緒論、評估與常見治療〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈呼吸系統：緒論、評估與常見治療〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '解剖生理與 ABG', items: [
       '右主支氣管短寬直；肺泡「一換氣、二張力、三吃灰」。',

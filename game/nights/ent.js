@@ -477,7 +477,7 @@ export const PUBLIC_CASES = [SIN, NPC, TON, EPI, LAR];
 
 export const BACKPACK = {
   title: '小背包 · 鼻喉重點題本',
-  source: '內容整理自 內外科護理學(2)〈鼻部及喉部疾病與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈鼻部及喉部疾病與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '鼻', items: [
       '克氏區前鼻出血最常見；中鼻道阻塞 → 鼻竇炎；上頜竇最常見、額竇最危險。',

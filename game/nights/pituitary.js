@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [ACRO, TSS, SIADH, DI, SHEEHAN];
 
 export const BACKPACK = {
   title: '小背包 · 腦下垂體重點題本',
-  source: '內容整理自 內外科護理學(1)〈腦下垂體疾病與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈腦下垂體疾病與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '前葉', items: [
       '坐在蝶鞍上、正上方是視交叉 → 腫瘤壓迫 → 雙顳側偏盲（物品放正前方）。',

@@ -495,7 +495,7 @@ export const PUBLIC_CASES = [PREOP, SPINAL, BLEED, FEVER, DEHISCE];
 
 export const BACKPACK = {
   title: '小背包 · 手術重點題本',
-  source: '內容整理自 內外科護理學(1)〈手術個案的護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈手術個案的護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '手術分類與全期', items: [
       '依緊急程度：急救（立即，大出血）→ 緊急（24～48 小時，急性闌尾炎）→ 必須（數週～數月）→ 選擇性（不做不危及生命）。',

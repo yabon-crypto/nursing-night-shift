@@ -538,7 +538,7 @@ export const PUBLIC_CASES = [PRECATH, CHEST, HYPERK, STRESS, POSTCATH];
 
 export const BACKPACK = {
   title: '小背包 · 心臟評估重點題本',
-  source: '內容整理自 內外科護理學(1)〈心臟的構造、生理與評估檢查〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈心臟的構造、生理與評估檢查〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '構造與心音', items: [
       '右三左二：右＝三尖瓣、左＝二尖瓣（僧帽瓣）；心室出口是半月瓣。肺動脈 2 條、肺靜脈 4 條。',

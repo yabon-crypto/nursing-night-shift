@@ -506,7 +506,7 @@ export const PUBLIC_CASES = [EFFUS, DESIS, STAB, SPONT, SILICA];
 
 export const BACKPACK = {
   title: '小背包 · 肋膜病變重點題本',
-  source: '內容整理自 內外科護理學(2)〈呼吸系統：肋膜病變與環境肺病〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈呼吸系統：肋膜病變與環境肺病〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '肋膜炎與積水', items: [
       '乾性：尖銳胸痛、摩擦音、臥向患側；濕性：痛減、摩擦音消失、濁音、喘。',

@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [PAOD, DVT, AAA, POSTAAA, VARIX];
 
 export const BACKPACK = {
   title: '小背包 · 周圍血管重點題本',
-  source: '內容整理自 內外科護理學(1)〈周圍血管疾病〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈周圍血管疾病〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '動脈瘤', items: [
       '腹主動脈最常見；病因：動脈粥狀硬化、高血壓。DeBakey Ⅰ 最常見、最易破、最致命。',

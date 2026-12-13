@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [OA, GOUT, THR, OSTEO, MYEL];
 
 export const BACKPACK = {
   title: '小背包 · 關節骨骼病變重點題本',
-  source: '內容整理自 內外科護理學(2)〈肌肉骨骼系統：退化性關節炎、痛風、骨質疏鬆、骨腫瘤〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈肌肉骨骼系統：退化性關節炎、痛風、骨質疏鬆、骨腫瘤〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: 'OA 與關節置換', items: [
       'OA：退化、肥胖、負重關節、晨僵 < 30 分；H 在遠（DIP）、B 在近（PIP）。',

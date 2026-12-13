@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [BLUE, ASTHMA, STATUS, AECOPD, BRONCHIECT];
 
 export const BACKPACK = {
   title: '小背包 · 呼吸道病變重點題本',
-  source: '內容整理自 內外科護理學(2)〈呼吸系統：呼吸道病變〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈呼吸系統：呼吸道病變〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: 'COPD', items: [
       '定義：擴張劑後 FEV₁/FVC < 70%、不可完全逆轉；慢支＝3 個月 × 2 年咳痰。',

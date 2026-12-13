@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [HPT, PTX, TETANY, CRISIS, HYPO];
 
 export const BACKPACK = {
   title: '小背包 · 副甲狀腺重點題本',
-  source: '內容整理自 內外科護理學(1)〈副甲狀腺功能障礙疾患與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈副甲狀腺功能障礙疾患與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '鈣磷調節', items: [
       '副甲狀腺＝鈣銀行提款卡；PTH↑ → 血鈣↑、血磷↓（鈣磷反比）。',

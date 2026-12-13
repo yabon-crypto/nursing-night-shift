@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [IE, PERI, TAMPON, RF, VALVE];
 
 export const BACKPACK = {
   title: '小背包 · 發炎性心臟病重點題本',
-  source: '內容整理自 內外科護理學(1)〈發炎性心臟疾病〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈發炎性心臟疾病〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '三層地圖', items: [
       '內・肌・包：心內膜炎（瓣膜、贅生物）、心肌炎（病毒）、心包膜炎（摩擦音、積液）。',

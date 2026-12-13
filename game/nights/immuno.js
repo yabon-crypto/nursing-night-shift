@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [RHIN, TRANS, ANAPH, ELDER, SERUM];
 
 export const BACKPACK = {
   title: '小背包 · 免疫與過敏重點題本',
-  source: '內容整理自 內外科護理學(2)〈免疫系統：緒論與過敏反應〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈免疫系統：緒論與過敏反應〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '免疫基礎', items: [
       '第一、二道非特異性（皮膚、胃酸、發燒、補體、干擾素）；第三道淋巴球特異性、有記憶。',

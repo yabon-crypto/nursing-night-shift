@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [GRAVES, THYROIDECTOMY, STORM, RAI, MYXEDEMA];
 
 export const BACKPACK = {
   title: '小背包 · 甲狀腺重點題本',
-  source: '內容整理自 內外科護理學(1)〈甲狀腺疾患與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈甲狀腺疾患與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '亢進', items: [
       '甲狀腺＝油門；亢進快熱瘦拉、低下慢冷胖祕。',

@@ -555,7 +555,7 @@ export const PUBLIC_CASES = [POSTOP, PATCH, OPIOID, CANCER, REFERRED];
 // The backpack: what the student may read before answering. From the teacher's 疼痛 A4 handout.
 export const BACKPACK = {
   title: '小背包 · 疼痛重點題本',
-  source: '內容整理自 內外科護理學(1)〈疼痛個案的護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈疼痛個案的護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '疼痛評估：PQRST', items: [
       'P（Provocative／Palliative）：什麼讓它更痛、什麼會緩解。注意：P 不是部位！',

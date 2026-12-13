@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [PNEU, TB, FLAIL, VENT, LUNGCA];
 
 export const BACKPACK = {
   title: '小背包 · 肺實質病變重點題本',
-  source: '內容整理自 內外科護理學(2)〈呼吸系統：肺實質、胸廓與血管性病變〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈呼吸系統：肺實質、胸廓與血管性病變〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '感染', items: [
       '肺炎：CAP 肺炎鏈球菌、老人常不發燒；先痰培養再抗生素；健側臥；水分 2000～3000。',
