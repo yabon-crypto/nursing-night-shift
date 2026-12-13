@@ -81,7 +81,7 @@ export const DCM = {
       options: [
         { id: 'alcohol', text: '擴張型：心室擴大、壁變薄、收縮無力；常見於病毒性心肌炎、酒精、產後；戒酒可部分逆轉', grade: 'best', min: 3, state: 'cause', next: 'drug',
           say: '胡先生沉默了一下：「所以真的是酒。」' },
-        { id: 'gene', text: '肥厚型：心室壁變厚、心腔變小，一定是家族遺傳造成的，跟喝酒沒關係，戒酒也不會改善', grade: 'bad', min: 2,
+        { id: 'gene', text: '肥厚型：心室壁變厚、心腔變小，一定是家族遺傳造成的，跟喝酒沒關係，戒酒也不會有任何改善', grade: 'bad', min: 2,
           say: '胡先生：「那我就繼續喝。」',
           why: '家族遺傳是肥厚型的主要原因；擴張型常見酒精、病毒性心肌炎、產後、化療藥。' },
         { id: 'thick', text: '擴張型：心臟變大是因為心肌變厚、收縮太強，最常見原因是高血壓，喝酒反而能放鬆血管', grade: 'ok', min: 2,
@@ -96,7 +96,7 @@ export const DCM = {
       options: [
         { id: 'meds', text: 'Carvedilol 從小劑量開始；Digoxin 前測心尖脈、< 60 暫停；Warfarin 預防心室血栓、監測 INR', grade: 'best', min: 4, state: 'drug', next: 'act',
           say: '心尖脈 82，你給了 Digoxin，跟他說明每一顆藥。' },
-        { id: 'nowarf', text: 'Carvedilol 從小劑量開始；Digoxin 照時間給不用測脈搏；DCM 不需抗凝，Warfarin 可以停', grade: 'bad', min: 2,
+        { id: 'nowarf', text: 'Carvedilol 從小劑量開始；Digoxin 照時間給就好，不用先測脈搏；DCM 不需要抗凝，Warfarin 可以停掉', grade: 'bad', min: 2,
           say: '胡先生：「那 Warfarin 可以停嗎？」',
           why: 'DCM 心室擴大、血流慢，容易形成血栓造成中風，常需抗凝。' },
         { id: 'bigdose', text: 'β 阻斷劑一開始就要用大劑量才有效；Digoxin 前測橈動脈 15 秒；Warfarin 監測 APTT', grade: 'ok', min: 2,
@@ -111,7 +111,7 @@ export const DCM = {
       options: [
         { id: 'gradual', text: '漸進式活動、能量節省；心跳增加 > 20 次／分或喘、胸痛就停止休息', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '胡先生走了半圈，心跳增加 12。他說：「我會戒酒，慢慢來。」' },
-        { id: 'run', text: '盡量走、走到很累為止，越累越能鍛鍊心臟，心跳到 150 也沒關係', grade: 'bad', min: 2, state: 'worse',
+        { id: 'run', text: '盡量走、走到很累為止，越累越能鍛鍊心臟，心跳到 150 也沒關係，不舒服再休息', grade: 'bad', min: 2, state: 'worse',
           say: '走到第三圈，胡先生喘到要扶牆。',
           why: '心肌病變活動要漸進，心跳增加 > 20 次或有症狀就要停止。' },
         { id: 'bed', text: '心臟擴大要完全臥床，一步都不能走，連上廁所都要用便盆', grade: 'ok', min: 2,
@@ -200,7 +200,7 @@ export const HCM = {
       options: [
         { id: 'hcmcare', text: '避免競賽型運動、舉重憋氣、三溫暖；天熱補充水分；慢慢起身；家人篩檢、學 CPR', grade: 'best', min: 4, state: 'taught', next: 'compare',
           say: '楊同學：「籃球隊我先退出，改當經理。」' },
-        { id: 'water', text: '要嚴格限水、越少喝越好，避免心臟負擔；可以打球，但三溫暖要洗久一點放鬆肌肉', grade: 'bad', min: 2,
+        { id: 'water', text: '要嚴格限水、越少喝越好，避免心臟負擔；可以繼續打球比賽，但三溫暖要洗久一點放鬆肌肉', grade: 'bad', min: 2,
           say: '楊同學：「那我今天不喝水了。」',
           why: 'HCM 要避免脫水，脫水會讓心室變小、阻塞加重；嚴格限水是 DCM 的做法。' },
         { id: 'play', text: '吃藥就可以照常比賽、練舉重增加肌力；家人不用篩檢，這個病不會遺傳', grade: 'ok', min: 2,
@@ -365,7 +365,7 @@ export const TAP = {
       options: [
         { id: 'prep', text: '簽同意書；備急救車和去顫器；建立 IV；接心電圖；半坐臥 45～60 度', grade: 'best', min: 4, state: 'ready', next: 'during',
           say: '一切備好，你握著簡阿姨的手：「我會一直在旁邊。」' },
-        { id: 'flat', text: '平躺、手放頭上比較好穿刺；穿刺很快，不用接心電圖，同意書事後補', grade: 'bad', min: 2, state: 'worse',
+        { id: 'flat', text: '讓他平躺、手放頭上比較好穿刺；穿刺很快就好，不用接心電圖或備急救車，同意書事後再補', grade: 'bad', min: 2, state: 'worse',
           say: '一躺下簡阿姨就喘不過氣。',
           why: '心包穿刺採半坐臥 45～60 度，讓積液集中在心臟下方，也比較好呼吸。' },
         { id: 'nocart', text: '很快就好，不用推急救車；讓他左側臥、背對醫師，接上血氧就好', grade: 'ok', min: 2,
@@ -398,7 +398,7 @@ export const TAP = {
         { id: 'done', text: '抽完就沒事了，不用再量生命徵象；讓他平躺睡覺，明天早上再看傷口', grade: 'bad', min: 2, state: 'worse',
           say: '兩小時後簡阿姨又喘了。',
           why: '惡性心包積液會反覆累積，術後要密切觀察再度填塞、心律不整、氣胸。' },
-        { id: 'cvpup', text: '成功時血壓下降、CVP 上升；每 4 小時量一次生命徵象，觀察傷口就好', grade: 'ok', min: 2,
+        { id: 'cvpup', text: '成功時血壓下降、CVP 上升、奇脈更明顯；每 4 小時量一次生命徵象，觀察傷口有沒有滲血就好', grade: 'ok', min: 2,
           say: '你看著 CVP 從 17 降到 8，覺得不對。',
           why: '解除填塞後靜脈回流恢復，CVP 下降、血壓上升。' },
       ],
@@ -410,7 +410,7 @@ export const TAP = {
       options: [
         { id: 'zero', text: '平躺，零點對腋中線第 4 肋間；正常 5～12 cmH₂O；> 12 見於心包填塞、右心衰', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: 'CVP 8 cmH₂O，在正常範圍。簡阿姨睡著了。' },
-        { id: 'sepsis', text: '平躺，零點對腋中線第 4 肋間；正常 5～12 cmH₂O；敗血性休克 CVP 會升高', grade: 'bad', min: 2,
+        { id: 'sepsis', text: '平躺，零點對腋中線第 4 肋間；正常 5～12 cmH₂O；敗血性休克時 CVP 會明顯升高到 20 以上', grade: 'bad', min: 2,
           say: '學姊搖搖頭。',
           why: '敗血性休克血管擴張，CVP 下降；心包填塞 CVP 才升高。' },
         { id: 'sternal', text: '半坐臥，零點對在胸骨角；正常 0～4 cmH₂O；> 4 代表低血容', grade: 'ok', min: 2,
@@ -485,7 +485,7 @@ export const RCM = {
         { id: 'same', text: '跟原本一模一樣，神經會馬上接回去，抗排斥藥吃一陣子、沒排斥就可以停了', grade: 'bad', min: 2,
           say: '方先生：「那我半年後停藥。」',
           why: '移植後要終身服抗排斥藥；排斥是失敗的主要原因。' },
-        { id: 'atropine', text: '移植心臟反應比較快，心跳慢的時候打 Atropine 就會變快，運動不用暖身', grade: 'ok', min: 2,
+        { id: 'atropine', text: '移植心臟反應比較快，心跳慢的時候打 Atropine 就會馬上變快，運動前不用暖身；抗排斥藥吃一年就可以停', grade: 'ok', min: 2,
           say: '學姊：「移植心臟沒有迷走神經喔。」',
           why: '口訣「沒神經、暖身久、Atropine 沒用」。' },
       ],

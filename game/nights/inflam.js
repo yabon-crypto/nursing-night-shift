@@ -81,7 +81,7 @@ export const IE = {
       options: [
         { id: 'two', text: '給抗生素前，從不同部位抽至少 2 套血培養，無菌技術；安排心臟超音波', grade: 'best', min: 4, state: 'culture', next: 'abx', draw: true,
           say: '兩套血培養抽好，明早排了經食道超音波。' },
-        { id: 'after', text: '先打抗生素把燒退下來比較重要，等退燒、病人舒服了再抽血培養', grade: 'bad', min: 2,
+        { id: 'after', text: '先打抗生素把燒退下來比較重要，等退燒、病人舒服一點了，再從同一個部位抽一套血培養', grade: 'bad', min: 2,
           say: '打完抗生素才抽，培養長不出菌。',
           why: '血培養要在抗生素之前抽，否則可能培養不出致病菌。' },
         { id: 'one', text: '從現有的點滴管路抽一套血培養就夠了，抽完馬上給抗生素', grade: 'ok', min: 2,
@@ -200,7 +200,7 @@ export const PERI = {
       options: [
         { id: 'rest', text: '心肌炎最常見病因是病毒；急性期臥床休息以減輕心臟負荷，監測心電圖', grade: 'best', min: 3, state: 'rest', next: 'watch', draw: true,
           say: '莊先生：「我本來明天要去打球。」你說明為什麼現在要好好休息。' },
-        { id: 'exercise', text: '年輕人恢復快，鼓勵多下床運動、增強心肌，酵素升高是發炎正常反應', grade: 'bad', min: 2, state: 'worse',
+        { id: 'exercise', text: '年輕人恢復快，鼓勵多下床運動、增強心肌，酵素升高是發炎的正常反應，不用監測', grade: 'bad', min: 2, state: 'worse',
           say: '莊先生去走廊走了一圈，回來更喘。',
           why: '心肌炎急性期要臥床休息、減少心臟工作負荷。' },
         { id: 'bacteria', text: '心肌炎最常見是細菌感染，依醫囑打抗生素兩週就好，活動不用限制', grade: 'ok', min: 2,
@@ -215,7 +215,7 @@ export const PERI = {
       options: [
         { id: 'beck', text: '最怕心包填塞：觀察貝克氏三病徵（頸靜脈怒張、低血壓、心音模糊）和奇脈', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '你每兩小時量一次奇脈、看頸靜脈，整晚都穩定。' },
-        { id: 'ignore', text: '心包膜炎是自限性的，不會有合併症，夜班只要給止痛藥、讓他好好睡覺', grade: 'bad', min: 3, state: 'worse',
+        { id: 'ignore', text: '心包膜炎是自限性的，不會有什麼合併症，夜班只要給止痛藥、讓他平躺好好睡一覺', grade: 'bad', min: 3, state: 'worse',
           say: '凌晨四點，莊先生血壓開始掉。',
           why: '心包腔積液過多會造成心包填塞，心輸出量下降、休克甚至死亡。' },
         { id: 'pressure', text: '最怕心包填塞：心包填塞時血壓會升高、脈搏壓變寬，要每小時量血壓', grade: 'ok', min: 2,
@@ -308,7 +308,7 @@ export const TAMPON = {
         { id: 'prone', text: '讓他趴著從背後肩胛骨下方穿刺，不用接心電圖；穿刺完讓他平躺，隔天再量生命徵象', grade: 'bad', min: 2,
           say: '阿哲：「是半坐臥，從劍突下喔。」',
           why: '心包穿刺採半坐臥，在劍突與左肋骨交接近心尖處，或胸骨左緣第 5、6 肋間。' },
-        { id: 'noecg', text: '讓他平躺、在左胸第二肋間穿刺，很快就好，不用接心電圖或簽同意書，也不用備急救車', grade: 'ok', min: 2,
+        { id: 'noecg', text: '讓他平躺、在左胸第二肋間穿刺，很快就好了，不用接心電圖或簽同意書，也不用推急救車過來', grade: 'ok', min: 2,
           say: '穿刺時出現一陣 VPC，你沒看到。',
           why: '心包穿刺的合併症有心律不整，要接心電圖監測；另外注意感染、氣胸。' },
       ],
@@ -410,7 +410,7 @@ export const RF = {
       options: [
         { id: 'three', text: '可侵犯心臟三層，最常傷到瓣膜（二尖瓣最多、其次主動脈瓣），要預防再感染', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '媽媽：「所以以後喉嚨痛要趕快看醫生。」' },
-        { id: 'only', text: '只會傷到心包膜，造成心包膜炎，治好就不會留下後遺症，以後不用預防感染', grade: 'bad', min: 2,
+        { id: 'only', text: '只會傷到心包膜，造成心包膜炎，治好就不會留下任何後遺症，以後也不用預防再感染', grade: 'bad', min: 2,
           say: '媽媽以為沒什麼大事。',
           why: '風濕熱三層都打，最常侵犯瓣膜（二尖瓣 > 主動脈瓣），日後成為風濕性心臟病。' },
         { id: 'tri', text: '可侵犯心臟三層，最常傷到三尖瓣和肺動脈瓣，長大後會自己恢復，不用追蹤', grade: 'ok', min: 2,

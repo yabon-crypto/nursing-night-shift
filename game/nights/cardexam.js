@@ -199,7 +199,7 @@ export const CHEST = {
       options: [
         { id: 'rca', text: '下壁梗塞，多是右冠狀動脈（RCA）；它也供應竇房結、房室結，注意心跳變慢', grade: 'best', min: 3, state: 'reported', next: 'enzyme', draw: true,
           say: '你通知阿哲：「03C 吳阿姨下壁 ST 上升，心跳 60，請馬上來。」阿哲啟動心導管室。' },
-        { id: 'lad', text: '前壁梗塞，多是左前降支（LAD）；它也供應竇房結、房室結，注意心跳變快', grade: 'ok', min: 2,
+        { id: 'lad', text: '前壁梗塞，多是左前降支（LAD）阻塞；它也供應竇房結、房室結，要注意心跳變快', grade: 'ok', min: 2,
           say: '阿哲：「前壁是 V₁～V₄ 喔。」',
           why: 'LAD 管中隔和前壁（V₁～V₄）；Ⅱ、Ⅲ、aVF 看下壁，多是 RCA。' },
         { id: 'lcx', text: '側壁梗塞，多是左迴旋支（LCX）；Ⅱ、Ⅲ、aVF 看的是左心室側壁', grade: 'bad', min: 2,
@@ -214,7 +214,7 @@ export const CHEST = {
       options: [
         { id: 'trop', text: 'Troponin 只在心肌、最專一；CK-MB 3～6 小時升、3～4 天恢復；LDH 最晚', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '你在交班單上記下時間和數值，吳阿姨推進了心導管室。' },
-        { id: 'ldh', text: 'LDH 最先上升，最適合早期診斷；Troponin 骨骼肌也有，專一性比 CK-MB 差', grade: 'bad', min: 2,
+        { id: 'ldh', text: 'LDH 最先上升，最適合早期診斷；Troponin 骨骼肌也有，專一性比 CK-MB 差很多', grade: 'bad', min: 2,
           say: '阿哲：「LDH 要 24～48 小時才升喔。」',
           why: 'LDH 24～48 小時才上升、8～14 天恢復，適合看晚期；早期看 Troponin 和 CK-MB。' },
         { id: 'mm', text: 'CK-MM 是心肌專屬的同功酶，CK-MB 主要在骨骼肌，所以看 CK-MM 最準', grade: 'ok', min: 2,
@@ -409,7 +409,7 @@ export const STRESS = {
       options: [
         { id: 'after', text: '主動脈瓣狹窄讓左心室射血阻力變大，是後負荷增加；心輸出量＝搏出量 × 心跳', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '蔡先生：「所以我的心臟要更用力推，難怪爬樓梯會喘。」' },
-        { id: 'pre', text: '主動脈瓣狹窄讓回到心臟的血變多，是前負荷增加；心輸出量＝搏出量 ÷ 心跳', grade: 'bad', min: 2,
+        { id: 'pre', text: '主動脈瓣狹窄讓回到心臟的血變多，是前負荷增加；心輸出量＝搏出量 ÷ 心跳，跟阻力無關', grade: 'bad', min: 2,
           say: '蔡先生聽得一頭霧水。',
           why: '前負荷增加是逆流、心室中隔缺損（血量多）；高血壓、主動脈瓣狹窄是後負荷增加（阻力大）。' },
         { id: 'co', text: '主動脈瓣狹窄不影響心臟負荷，只會有雜音；心輸出量＝心跳 ÷ 搏出量', grade: 'ok', min: 2,
@@ -467,7 +467,7 @@ export const POSTCATH = {
       options: [
         { id: 'flat', text: '穿刺肢體平直、砂袋加壓、臥床；看穿刺處滲血血腫，比較兩腳足背脈搏', grade: 'best', min: 4, state: 'straight', next: 'cvp',
           say: '穿刺處沒有血腫，足背 2＋和術前記號一樣。你幫他墊腰，用滾木法讓他側一點。' },
-        { id: 'bend', text: '他說腰痠，就讓他把床頭搖高坐起來、右腳彎著休息，只要不下床就好', grade: 'bad', min: 2, state: 'worse',
+        { id: 'bend', text: '他說腰痠，就讓他把床頭搖高坐起來、右腳彎著休息，只要不下床、不走動就沒關係', grade: 'bad', min: 2, state: 'worse',
           say: '坐起來二十分鐘，鼠蹊部鼓起一大包。',
           why: '心導管後穿刺肢體要平直、砂袋加壓 4 小時、絕對臥床 6 小時，屈膝坐起會讓穿刺處出血形成血腫。' },
         { id: 'skip', text: '砂袋太重壓得他不舒服，先拿掉讓他舒服，改用紗布貼好穿刺處就好', grade: 'bad', min: 2, state: 'worse',

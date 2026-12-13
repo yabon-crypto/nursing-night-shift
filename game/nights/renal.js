@@ -66,7 +66,7 @@ export const STONE = {
       options: [
         { id: 'colic', text: '腎絞痛：結石卡在輸尿管，劇痛由腰放射到鼠蹊、坐立不安、冒冷汗、血尿；依醫囑止痛、評估 V/S；過濾尿液收集結石', grade: 'best', min: 3, state: 'know', next: 'plan',
           say: '止痛針打下去，陳先生終於可以躺下。' },
-        { id: 'gi', text: '這是腸胃炎，噁心嘔吐、冒冷汗是吃壞肚子；給止吐藥、禁食就好；血尿是嘔吐太用力造成，腰痛冰敷，不用過濾尿液', grade: 'bad', min: 2, state: 'worse',
+        { id: 'gi', text: '這是腸胃炎，噁心嘔吐、冒冷汗是吃壞肚子；給止吐藥、禁食就好；血尿是嘔吐太用力造成的，腰痛冰敷一下，不用過濾尿液', grade: 'bad', min: 2, state: 'worse',
           say: '陳先生痛到在床上翻滾。',
           why: '腰痛放射鼠蹊加血尿是輸尿管結石。' },
         { id: 'freq', text: '是腎結石沒錯，但腎結石最常見的是頻尿、尿急、尿痛，不會有劇痛；坐立不安是焦慮，給鎮靜劑；不用收集結石', grade: 'ok', min: 2,
@@ -81,7 +81,7 @@ export const STONE = {
       options: [
         { id: 'plan', text: '< 0.5 cm 多可自行排出：每天喝水 3～4 L、分次喝（睡前也喝），多活動，依醫囑 α 阻斷劑幫助排石、過濾尿液；ESWL 懷孕禁用', grade: 'best', min: 3, state: 'plan', next: 'ph',
           say: '陳先生每小時喝一大杯水，尿都倒進濾網。' },
-        { id: 'stay', text: '0.4 cm 一定要開刀拿出來；排石前要躺著不要動，少喝水免得更痛；不用過濾尿液；ESWL 適合所有大小的結石，包括懷孕', grade: 'bad', min: 2, state: 'worse',
+        { id: 'stay', text: '0.4 cm 一定要開刀拿出來；排石前要躺著不要動，少喝水免得更痛；不用過濾尿液；ESWL 適合所有大小的結石，包括懷孕的人都可以做', grade: 'bad', min: 2, state: 'worse',
           say: '你翻小背包，要多喝水多活動。',
           why: '水和活動幫助排石。' },
         { id: 'eswlpreg', text: 'ESWL 懷孕也可以做，沒有禁忌；0.4 cm 要馬上做 ESWL 震碎；喝水一天 1,000 mL 就好，多喝會讓結石卡更緊', grade: 'ok', min: 2,
@@ -184,7 +184,7 @@ export const BPH = {
       options: [
         { id: 'drug', text: 'Tamsulosin 放鬆攝護腺平滑肌，會姿位性低血壓：睡前吃、起身放慢；Finasteride 縮小攝護腺需 6 個月見效，孕婦不可碰觸藥錠（男胎畸形）', grade: 'best', min: 3, state: 'drug', next: 'pca',
           say: '黃伯伯：「Tamsulosin 睡前吃，起床先坐一下。」' },
-        { id: 'morning', text: 'Tamsulosin 早上空腹吃效果最好，起身不用特別注意；Finasteride 吃一個月就會縮小；媳婦懷孕可以幫忙分藥、磨粉都沒關係', grade: 'bad', min: 2, state: 'worse',
+        { id: 'morning', text: 'Tamsulosin 早上空腹吃效果最好，起身不用特別注意；Finasteride 吃一個月就會縮小攝護腺；媳婦懷孕可以幫忙分藥、磨粉都沒關係，不用戴手套', grade: 'bad', min: 2, state: 'worse',
           say: '你翻小背包，姿位性低血壓要睡前吃。',
           why: 'α 阻斷劑睡前服、起身放慢。' },
         { id: 'fast', text: 'Finasteride 吃一週就會縮小，尿流馬上改善；Tamsulosin 會讓血壓升高，要早上吃；孕婦碰到藥錠沒關係，不會被吸收', grade: 'ok', min: 2,
@@ -290,7 +290,7 @@ export const AKI = {
       options: [
         { id: 'atn', text: '休克加 Gentamicin 腎毒性，已成腎因性（急性腎小管壞死）：BUN/Cr < 15、尿比重固定 1.010、尿鈉 > 40；腎前性 BUN/Cr > 20、尿鈉 < 20', grade: 'best', min: 3, state: 'type', next: 'phase',
           say: '學生畫了三個框：「前、中、後」。' },
-        { id: 'post', text: 'Gentamicin 造成的是腎後性 AKI，是尿路阻塞；BUN/Cr > 20、尿鈉 < 20、尿比重 > 1.020 代表腎小管壞死，要做膀胱超音波找結石', grade: 'bad', min: 2,
+        { id: 'post', text: 'Gentamicin 造成的是腎後性 AKI，是尿路阻塞引起的；BUN/Cr > 20、尿鈉 < 20、尿比重 > 1.020 代表腎小管壞死，要馬上安排膀胱超音波找出結石位置', grade: 'bad', min: 2,
           say: '你翻小背包，腎毒性藥物是腎因性。',
           why: 'Aminoglycoside 造成急性腎小管壞死。' },
         { id: 'prena', text: '這是腎前性 AKI，腎前性的尿鈉會 > 40、尿比重固定 1.010；BUN/Cr < 10 代表脫水；大量補液就一定會恢復，Gentamicin 不傷腎', grade: 'ok', min: 2,
@@ -305,7 +305,7 @@ export const AKI = {
       options: [
         { id: 'phase', text: '少尿期：體液過量、高鉀（最致命）、酸中毒；每日給水＝前日尿量＋500～800 mL，每天同時間量體重；限蛋白鉀磷；利尿期防脫水低鉀', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '學生把「前日尿量＋500～800」寫在 I/O 單上方。' },
-        { id: 'lowk', text: '少尿期會低血鉀、高血鈉、低血磷，要多吃香蕉補鉀；每天喝水 3,000 mL 讓尿多一點；利尿期最危險的是高血鉀，要限水', grade: 'bad', min: 2,
+        { id: 'lowk', text: '少尿期會低血鉀、高血鈉、低血磷，要多吃香蕉補鉀；每天喝水 3,000 mL 讓尿多一點；利尿期最危險的是高血鉀，要限水、體重不用每天量', grade: 'bad', min: 2,
           say: '你翻小背包，少尿期是高鉀、低鈉。',
           why: '少尿期高鉀、高磷、低鈉、低鈣。' },
         { id: 'hiprot', text: '少尿期要高蛋白補充體力、多喝水，不用量體重；利尿期尿很多代表好了，不用補水補鉀；飲食不用限制鉀和磷', grade: 'ok', min: 2,
@@ -364,7 +364,7 @@ export const TURP = {
       options: [
         { id: 'clot', text: 'TURP 後出血 24 小時最危險；三叉導尿管牽引是壓迫止血，不可放鬆；輸出少於輸入是血塊阻塞：調快沖洗、依醫囑抽吸血塊；報告醫師', grade: 'best', min: 3, state: 'clot', next: 'spasm',
           say: '手動沖出三塊血塊，沖洗液轉成淡紅。' },
-        { id: 'loosen', text: '鬆開大腿上的牽引讓他舒服一點，牽引只是固定用；輸出少沒關係，把沖洗液關小、讓他多喝水；尿紅是正常的，等早上再報告醫師', grade: 'bad', min: 2, state: 'worse',
+        { id: 'loosen', text: '鬆開大腿上的牽引讓他舒服一點，牽引只是固定用的；輸出少沒關係，把沖洗液關小、讓他多喝水；尿紅是正常的，等早上查房再報告醫師就好', grade: 'bad', min: 2, state: 'worse',
           say: '鬆開後沖洗液更紅、血塊更多。',
           why: '牽引是壓迫止血，不可自行放鬆。' },
         { id: 'stop', text: '先停掉沖洗等醫師來，免得膀胱太脹；血塊會自己排出，不用處理；牽引可以拿掉；輸出少於輸入代表膀胱吸收了水，正常', grade: 'ok', min: 2, state: 'worse',
@@ -379,7 +379,7 @@ export const TURP = {
       options: [
         { id: 'spasm', text: '膀胱痙攣：水球刺激陣發痛、急尿、管邊滲尿；排除血塊阻塞，勿用力解尿，依醫囑 Oxybutynin；混亂嘔吐、低血鈉是 TUR 症候群', grade: 'best', min: 3, state: 'spasm', next: 'dc',
           say: '高張鹽水和 Lasix 給上，隔天早上張伯伯清醒了。' },
-        { id: 'push', text: '想尿就用力解出來，可以把血塊排出；管邊滲尿代表導尿管太小，要換大一號；混亂嘔吐是麻醉退了，給止吐藥、多喝水就好', grade: 'bad', min: 2, state: 'worse',
+        { id: 'push', text: '想尿就用力解出來，可以把血塊排出；管邊滲尿代表導尿管太小，要換大一號；混亂嘔吐是麻醉退了，給止吐藥、多喝水就好，血鈉 122 不用特別管', grade: 'bad', min: 2, state: 'worse',
           say: '你翻小背包，有導尿管不要用力。',
           why: '用力會加重痙攣與出血。' },
         { id: 'water', text: '混亂嘔吐是脫水，要多給水和 D5W 點滴；血鈉 122 是正常範圍；恥骨上痛是傷口痛，叫他用力解尿就會好', grade: 'ok', min: 2, state: 'worse',
@@ -451,7 +451,7 @@ export const CKD = {
       options: [
         { id: 'stage', text: 'eGFR 15～29 是第 4 期，要準備替代治療、建立血管通路；最常見病因糖尿病；EPO 減少造成貧血；高磷低鈣；尿毒使皮膚癢、噁心', grade: 'best', min: 4, state: 'stage', next: 'drug',
           say: '學生：「第 4 期準備廔管，第 5 期才透析。」' },
-        { id: 'lowp', text: 'eGFR 22 是第 2 期，輕度下降不用準備透析；CKD 會低血磷、高血鈣；貧血是吃太少肉；皮膚癢是乾燥，擦乳液就好', grade: 'bad', min: 2,
+        { id: 'lowp', text: 'eGFR 22 是第 2 期，輕度下降不用準備透析；CKD 會低血磷、高血鈣；貧血是吃太少肉造成的；皮膚癢是乾燥，擦乳液就好，噁心是胃炎', grade: 'bad', min: 2,
           say: '你翻小背包，是高磷低鈣。',
           why: 'CKD 磷排不出去、活化維生素 D 不足。' },
         { id: 'stage5', text: 'eGFR 22 是第 5 期末期腎病，今天就要馬上透析；台灣 CKD 最常見原因是腎結石；貧血是因為出血，跟 EPO 無關', grade: 'ok', min: 2,
@@ -465,7 +465,7 @@ export const CKD = {
       options: [
         { id: 'drug', text: '鈣片（磷結合劑）隨餐吃才能結合磷；鐵劑不與鈣片同服；EPO 皮下注射治貧血、要補鐵、注意高血壓；ACEI 延緩惡化，注意高血鉀', grade: 'best', min: 4, state: 'drug', next: 'diet',
           say: '劉阿姨把鈣片放到便當旁：「吃飯時一起吃。」' },
-        { id: 'empty', text: '鈣片空腹吃吸收比較好，跟鐵劑一起吃最方便；EPO 會讓血壓下降，打完要躺著；Enalapril 會造成低血鉀，要多吃香蕉', grade: 'bad', min: 2,
+        { id: 'empty', text: '鈣片空腹吃吸收比較好，跟鐵劑一起吃最方便；EPO 會讓血壓下降，打完要躺著休息；Enalapril 會造成低血鉀，要多吃香蕉、柳丁', grade: 'bad', min: 2,
           say: '你翻小背包，磷結合劑要隨餐。',
           why: '隨餐才能結合食物中的磷。' },
         { id: 'acei', text: '鈣片睡前吃就好，跟吃飯沒關係；ACEI 會造成低血鉀，要補鉀；EPO 打了就不用補鐵；鐵劑配制酸劑吃比較不傷胃', grade: 'ok', min: 2,
@@ -479,7 +479,7 @@ export const CKD = {
       options: [
         { id: 'diet', text: '高熱量、低蛋白（一半以上高生物價）；不用低鈉鹽（含鉀）；蔬菜川燙、不喝菜湯；楊桃有神經毒性禁吃；限磷；透析後改高蛋白', grade: 'best', min: 4, state: 'calm', next: 'done', outcome: 'stable',
           say: '劉阿姨把低鈉鹽和楊桃汁都丟了。' },
-        { id: 'salt', text: '低鈉鹽比較健康，可以多用；楊桃汁可以利尿，多喝很好；蔬菜湯營養都在湯裡，要連湯一起喝；蛋白質越多越好，熱量要少', grade: 'bad', min: 2, state: 'worse',
+        { id: 'salt', text: '低鈉鹽比較健康，可以多用；楊桃汁可以利尿，多喝很好；蔬菜湯營養都在湯裡，要連湯一起喝；蛋白質越多越好，熱量要少，磷不用限', grade: 'bad', min: 2, state: 'worse',
           say: '你翻小背包，低鈉鹽含鉀。',
           why: 'CKD 不可用代鹽。' },
         { id: 'noprot', text: 'CKD 完全不能吃蛋白質，蛋奶魚肉都不行；楊桃、香蕉都可以吃；低鈉鹽可以放心用；熱量要少，越瘦越好', grade: 'ok', min: 2,
@@ -539,7 +539,7 @@ export const TESTS = {
   A: [
     { kp: 'RF01', q: '尿酸結石容易在何種尿液中形成？', o: ['酸性尿', '鹼性尿', '中性尿', '與 pH 無關'] },
     { kp: 'RF02', q: '輸尿管結石典型的疼痛為：', o: ['突發腰痛放射至鼠蹊', '持續性頭痛', '胸骨後壓迫痛', '右上腹痛放射至右肩'] },
-    { kp: 'RF03', q: '小於 0.5 cm 的結石，最主要的處置是：', o: ['每天喝水 3～4 L 並多活動', '限制水分，避免腎臟負擔', '立即安排開刀取出結石', '臥床不動，避免結石移動'] },
+    { kp: 'RF03', q: '小於 0.5 cm 的結石，最主要的處置是：', o: ['每天喝水 3～4 L 並多活動', '限制水分，以避免增加腎臟負擔', '立即安排開刀取出結石', '臥床不動，避免結石移動'] },
     { kp: 'RF04', q: '草酸鈣結石病人應減少攝取：', o: ['菠菜與巧克力', '白開水與檸檬水', '白米與麵食類', '蘋果與水梨'] },
     { kp: 'RF05', q: '良性攝護腺肥大最早出現的症狀是：', o: ['夜尿', '血尿', '尿失禁', '發燒'] },
     { kp: 'RF06', q: '服用 Tamsulosin 最需注意的副作用是：', o: ['姿位性低血壓', '高血糖與體重增加', '低血鉀與肌肉無力', '便秘與腹脹'] },

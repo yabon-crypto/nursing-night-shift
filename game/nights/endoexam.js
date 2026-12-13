@@ -66,7 +66,7 @@ export const OGTT = {
       options: [
         { id: 'prep', text: '前 3 天正常高醣飲食、不節食；禁食 8 小時只喝水，不喝茶抽菸；喝 75 g 糖水後靜坐', grade: 'best', min: 4, state: 'prep', next: 'fpg',
           say: '王阿姨：「原來要吃飯才準！那今晚的飯我照吃。」' },
-        { id: 'diet', text: '前 3 天少吃一點飯、低醣飲食，血糖會比較好看；早上喝完糖水去散步幫助代謝', grade: 'bad', min: 2, state: 'worse',
+        { id: 'diet', text: '前 3 天少吃一點飯、改低醣飲食，血糖會比較好看；早上可以喝茶，喝完糖水去散步幫助代謝', grade: 'bad', min: 2, state: 'worse',
           say: '王阿姨連續三天只吃青菜。',
           why: '檢查前節食會讓耐糖能力下降，結果失準；前 3 天要攝取足夠醣類。' },
         { id: 'tea', text: '早上喝杯無糖茶、抽根菸沒關係，不加糖就好；喝完糖水可以回病房走動', grade: 'ok', min: 2,
@@ -81,7 +81,7 @@ export const OGTT = {
       options: [
         { id: 'cut', text: '空腹 100～125 是前期、≥ 126 糖尿病；OGTT 2 小時 140～199 前期、≥ 200 糖尿病', grade: 'best', min: 3, state: 'fpg', next: 'a1c',
           say: '王阿姨：「所以我現在是前期，還來得及。」' },
-        { id: 'dm', text: '空腹 ≥ 110 就是糖尿病了，118 已經確診；OGTT 2 小時 ≥ 140 也算糖尿病，要開始吃藥', grade: 'bad', min: 2,
+        { id: 'dm', text: '空腹 ≥ 110 就是糖尿病了，118 已經確診；OGTT 2 小時 ≥ 140 也算糖尿病，要馬上開始吃藥', grade: 'bad', min: 2,
           say: '王阿姨很沮喪。',
           why: '空腹 ≥ 126 才是糖尿病；100～125 是前期。' },
         { id: 'fine', text: '空腹 < 140 都正常，118 沒問題；OGTT 2 小時 ≥ 300 才算糖尿病', grade: 'ok', min: 2,
@@ -111,7 +111,7 @@ export const OGTT = {
       options: [
         { id: 'four', text: '會。升糖素、生長激素、腎上腺素、皮質醇都讓血糖上升；只有胰島素降血糖', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '王阿姨：「今晚早點睡，明天再檢查。」' },
-        { id: 'insulin', text: '會。壓力會讓胰島素增加、血糖下降，所以照顧婆婆累了反而容易低血糖', grade: 'bad', min: 2,
+        { id: 'insulin', text: '會。壓力會讓胰島素分泌增加、血糖下降，所以照顧婆婆太累了反而容易低血糖', grade: 'bad', min: 2,
           say: '你翻小背包，說反了。',
           why: '壓力使皮質醇、腎上腺素上升，血糖上升。' },
         { id: 'no', text: '壓力和血糖沒有關係，只有吃的東西會影響血糖，皮質醇只影響血壓', grade: 'ok', min: 2,
@@ -170,7 +170,7 @@ export const URINE = {
       options: [
         { id: 'redo', text: '重新開始：第一次尿丟棄並記錄時間，之後全收進加鹽酸的桶子冷藏；前 3 天停茶、咖啡、香蕉', grade: 'best', min: 3, state: 'redo', next: 'cort',
           say: '你在門上貼了收尿記錄單。林先生：「第一泡丟、最後一泡留。」' },
-        { id: 'skip', text: '少收一次沒關係，總量差不多；第一泡尿最濃最重要，倒進去是對的，香蕉咖啡照常吃', grade: 'bad', min: 2, state: 'worse',
+        { id: 'skip', text: '少收一次沒關係，總量差不多就好；第一泡尿最濃最重要，倒進去是對的，晚餐的香蕉、咖啡都可以照常吃', grade: 'bad', min: 2, state: 'worse',
           say: '報告出來數值偏低，要重做。',
           why: '24 小時尿液漏收一次，整份就不準，必須重新收集。' },
         { id: 'food', text: '香蕉咖啡不影響尿液檢查；第一泡尿收進去就好，桶子放室溫、蓋好，隔天直接送', grade: 'ok', min: 2,
@@ -185,7 +185,7 @@ export const URINE = {
       options: [
         { id: 'rhythm', text: '皮質醇早高晚低：下午約早上 1/3～2/3；固定上午 8 點抽；下午沒下降是節律消失，懷疑庫欣氏', grade: 'best', min: 3, state: 'cort', next: 'dex',
           say: '醫師：「節律不見了，今晚做 dexamethasone 抑制試驗。」' },
-        { id: 'anytime', text: '皮質醇什麼時間抽都一樣，數值整天穩定；8 AM 28、4 PM 24 都在正常範圍，不用擔心', grade: 'bad', min: 2,
+        { id: 'anytime', text: '皮質醇什麼時間抽都一樣，數值一整天都很穩定；8 AM 28、4 PM 24 都在正常範圍內，不用擔心也不用追蹤', grade: 'bad', min: 2,
           say: '你翻小背包，皮質醇有日夜節律。',
           why: '皮質醇早高晚低，要固定時間抽；壓力、運動會讓它升高。' },
         { id: 'night', text: '皮質醇是晚上最高、早上最低，所以下午 24 比早上低是正常的，要晚上 11 點再抽一次', grade: 'ok', min: 2,
@@ -215,7 +215,7 @@ export const URINE = {
       options: [
         { id: 'feedback', text: '負回饋：原發性（腺體壞）一高一低，如 T4↓、TSH↑；續發性（垂體壞）同高同低', grade: 'best', min: 3, state: 'calm', next: 'done', outcome: 'stable',
           say: '佳穎：「工廠壞了傳令兵拼命催，傳令兵壞了兩個都低。」' },
-        { id: 'same', text: '原發性（腺體壞）一定同高同低，如 T4↓、TSH↓；續發性（垂體壞）才一高一低', grade: 'bad', min: 2,
+        { id: 'same', text: '原發性（腺體壞）一定同高同低，如 T4↓、TSH↓；續發性（垂體壞）才會一高一低', grade: 'bad', min: 2,
           say: '你翻小背包，說反了。',
           why: '原發一高一低、續發同高同低。' },
         { id: 'one', text: '只要看腺體激素就夠了，T4 低就是甲低，TSH 只是參考，不用管上游', grade: 'ok', min: 2,
@@ -278,7 +278,7 @@ export const WATER = {
         { id: 'go', text: '還沒滿 16 小時，繼續禁水，躁動是口渴正常反應；體重掉越多結果越準', grade: 'bad', min: 3, state: 'worse',
           say: '兩小時後曾先生意識模糊、血壓 84。',
           why: '體重減輕 3～5% 就要停止試驗，否則尿崩症病人會嚴重脫水、高血鈉。' },
-        { id: 'drink', text: '先讓他喝一大瓶水、吃點東西，試驗明天再重做，不用抽血也不用報告醫師', grade: 'ok', min: 2,
+        { id: 'drink', text: '先讓他喝一大瓶水、吃點東西休息，試驗明天再重新做一次，不用抽血，也不用報告醫師', grade: 'ok', min: 2,
           say: '曾先生喝完水，醫師：「血還沒抽，這次試驗白做了。」',
           why: '停止時要先抽血留尿、再依醫囑給血管加壓素，才能判讀結果。' },
       ],
@@ -395,7 +395,7 @@ export const NODULE = {
       options: [
         { id: 'palp', text: '站在病人後方、請她吞口水觸診；Chvostek、Trousseau 看低血鈣；垂體瘤造成雙顳側偏盲', grade: 'best', min: 3, state: 'exam', next: 'cold',
           say: '蔡小姐吞口水時，你摸到右葉一顆約 1.5 公分的結節，聽到血管雜音。' },
-        { id: 'press', text: '站在病人前方用力按壓甲狀腺找結節；Chvostek 看高血鈣；垂體瘤壓迫視神經造成單眼全盲', grade: 'bad', min: 2,
+        { id: 'press', text: '站在病人前方，用力按壓甲狀腺找結節；Chvostek 徵象是看高血鈣；垂體瘤壓迫視神經會造成單眼全盲', grade: 'bad', min: 2,
           say: '蔡小姐心悸加劇。',
           why: '甲亢病人甲狀腺不宜用力按壓（可能促使激素釋放）；觸診時請病人吞口水。' },
         { id: 'front', text: '站在病人正前方、請她仰頭不用吞口水；紫紋看愛迪生氏病、色素沉著看庫欣氏', grade: 'ok', min: 2,
@@ -482,7 +482,7 @@ export const PIT = {
       options: [
         { id: 'prl', text: '泌乳素 > 200 提示垂體腫瘤；產後大出血致垂體壞死是希漢氏症候群，泌乳素下降、無法哺乳', grade: 'best', min: 4, state: 'prl', next: 'eye',
           say: '醫師：「她泌乳素這麼高，比較像腫瘤，安排 MRI。」' },
-        { id: 'sheehan', text: '泌乳素 > 200 是正常；產後大出血是希漢氏症候群，會讓泌乳素升高、一直分泌乳汁', grade: 'bad', min: 2,
+        { id: 'sheehan', text: '泌乳素 > 200 是正常的；產後大出血是希漢氏症候群，會讓泌乳素升高、一直分泌乳汁，跟 FSH 無關', grade: 'bad', min: 2,
           say: '你翻小背包，說反了。',
           why: '希漢氏症候群是垂體壞死，泌乳素下降。' },
         { id: 'time', text: '泌乳素什麼時間抽都一樣，前一天吃油膩宵夜沒關係；希漢氏症候群和垂體無關', grade: 'ok', min: 2,
