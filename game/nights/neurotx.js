@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [TSS, HIVD, EDH, SCI, AD];
 
 export const BACKPACK = {
   title: '小背包 · 頭傷脊髓重點題本',
-  source: '內容整理自 內外科護理學(2)〈神經系統：頭部創傷腦手術脊髓損傷椎間盤腦瘤〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈神經系統：頭部創傷腦手術脊髓損傷椎間盤腦瘤〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '頭部外傷', items: [
       '腦震盪無結構損傷、回家每 2～4 小時叫醒；預防續發性腦傷。',

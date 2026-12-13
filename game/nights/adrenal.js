@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [CUSHING, CONN, CRISIS, PHEO, ADDISON];
 
 export const BACKPACK = {
   title: '小背包 · 腎上腺重點題本',
-  source: '內容整理自 內外科護理學(1)〈腎上腺疾病與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈腎上腺疾病與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '腎上腺分工', items: [
       '一頂帽子兩間工廠：皮質「鹽、糖、性」，髓質腎上腺素、正腎上腺素。',

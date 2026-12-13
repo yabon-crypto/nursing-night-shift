@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [RCVA, PD, SAH, MS, MG];
 
 export const BACKPACK = {
   title: '小背包 · 中風與退化性神經疾病重點題本',
-  source: '內容整理自 內外科護理學(2)〈神經系統：中風巴金森阿茲海默 MS 重症肌無力〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈神經系統：中風巴金森阿茲海默 MS 重症肌無力〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '中風', items: [
       '血栓性最常見有 TIA；栓塞性心房顫動突然；出血性活動中、CSF 血性；高血壓最重要。',

@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [CAST, HIP, FAT, AMP, SPORT];
 
 export const BACKPACK = {
   title: '小背包 · 骨折創傷重點題本',
-  source: '內容整理自 內外科護理學(2)〈肌肉骨骼系統：緒論、創傷、骨髓炎〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈肌肉骨骼系統：緒論、創傷、骨髓炎〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '評估與檢查', items: [
       '肌力 0～5；McMurray 半月板、Lachman 十字韌帶、Phalen／Tinel 腕隧道。',

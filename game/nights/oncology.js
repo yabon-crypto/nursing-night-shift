@@ -540,7 +540,7 @@ export const PUBLIC_CASES = [EXTRAV, NEUTRO, TLS, RADIO, SVCS];
 
 export const BACKPACK = {
   title: '小背包 · 腫瘤重點題本',
-  source: '內容整理自 內外科護理學(1)〈腫瘤與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈腫瘤與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '致癌因素與癌細胞', items: [
       '病原配對：B、C 肝 → 肝癌；HPV → 子宮頸癌；EBV → 鼻咽癌；幽門螺旋桿菌 → 胃癌；HIV → 卡波西氏肉瘤。A 肝不致癌。',

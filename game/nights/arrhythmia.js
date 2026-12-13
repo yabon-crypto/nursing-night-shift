@@ -524,7 +524,7 @@ export const PUBLIC_CASES = [PSVT, AFIB, VPC, BLOCK, AICD];
 
 export const BACKPACK = {
   title: '小背包 · 心律不整重點題本',
-  source: '內容整理自 內外科護理學(1)〈心律不整〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈心律不整〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '波形與算心率', items: [
       'P 房、QRS 室、T 鬆。P 0.06～0.12、PR 0.12～0.20、QRS 0.06～0.10 秒。',

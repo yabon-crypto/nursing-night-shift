@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [STONE, BPH, AKI, TURP, CKD];
 
 export const BACKPACK = {
   title: '小背包 · 阻塞與腎衰竭重點題本',
-  source: '內容整理自 內外科護理學(2)〈泌尿系統：阻塞性疾病與腎衰竭〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈泌尿系統：阻塞性疾病與腎衰竭〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '結石', items: [
       '輸尿管三處狹窄；腎絞痛放射鼠蹊；腎結石腰痛不是頻尿。',

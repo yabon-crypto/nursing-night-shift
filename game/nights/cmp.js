@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [DCM, HCM, POSTOP, TAP, RCM];
 
 export const BACKPACK = {
   title: '小背包 · 心肌病變與心包填塞重點題本',
-  source: '內容整理自 內外科護理學(1)〈心肌病變與心包填塞〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈心肌病變與心包填塞〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '三型比較', items: [
       '擴張型 DCM：大、薄、無力、會栓塞；收縮障礙；最常見。',

@@ -508,7 +508,7 @@ export const PUBLIC_CASES = [AID, AOM, MAST, OTO, MEN];
 
 export const BACKPACK = {
   title: '小背包 · 耳科重點題本',
-  source: '內容整理自 內外科護理學(2)〈耳部疾病與護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈耳部疾病與護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '構造與評估', items: [
       '外耳 → 鼓膜 → 錘砧鐙 → 卵圓窗 → 耳蝸 → 第 8 對腦神經；前庭半規管管平衡。',

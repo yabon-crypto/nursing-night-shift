@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [ULCER, ZOSTER, BURN, BURNCARE, CELL];
 
 export const BACKPACK = {
   title: '小背包 · 皮膚系統重點題本',
-  source: '內容整理自 內外科護理學(2)〈皮膚系統疾病病人之護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(2)〈皮膚系統疾病病人之護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '構造、評估與傷口', items: [
       '表皮五層「腳頭可擠雞」：角透顆棘基；黑色素住基底層；杵狀指缺氧、匙狀指缺鐵。',

@@ -539,7 +539,7 @@ export const PUBLIC_CASES = [NEWDX, BETA, CRISIS, DIURETIC, PHEO];
 
 export const BACKPACK = {
   title: '小背包 · 高血壓重點題本',
-  source: '內容整理自 內外科護理學(1)〈高血壓〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈高血壓〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '調節、定義與分級', items: [
       'BP ＝ CO × SVR。MAP ＝ DBP ＋ ⅓ 脈搏壓。',

@@ -523,7 +523,7 @@ export const PUBLIC_CASES = [DIGOXIN, RIGHT, EDEMA, IABP, ECMO];
 
 export const BACKPACK = {
   title: '小背包 · 心衰竭重點題本',
-  source: '內容整理自 內外科護理學(1)〈心衰竭〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈心衰竭〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '定義與病因', items: [
       '心臟無法搏出足夠血液滿足組織需要；多由左心開始，最後右心（左先衰、右後跟）。',

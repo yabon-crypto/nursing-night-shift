@@ -570,7 +570,7 @@ export const PUBLIC_CASES = [IRON, B12, NEUTRO, HEMO, ALL];
 
 export const BACKPACK = {
   title: '小背包 · 血液疾病重點題本',
-  source: '內容整理自 內外科護理學(1)〈血液疾病之護理〉A4 複習講義（授課：趙佑宸）。',
+  source: '內容整理自 內外科護理學(1)〈血液疾病之護理〉A4 複習講義（金宥榛老師製作）。',
   sections: [
     { h: '血球與檢查', items: [
       '紅 EPO（腎）、白 G-CSF、板 TPO；紅 120 天、板 10 天；中性最多最先到、單核最大。',
