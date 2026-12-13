@@ -12,6 +12,11 @@ export const textLen = s => [...String(s).replace(/\s+/g, '')].length;
 // characters, so '口服' against 'IM' never trips it.
 export const clearlyLonger = (best, other) => best > other * 1.2 && best - other >= 3;
 
+// Within one night, the best choice may be the single longest one in at most this share of the
+// bedside questions, and separately of the test items. Chance is about 1 in 3 (bedside) and
+// 1 in 4 (tests); 40% leaves room for a night with few questions without letting a pattern form.
+export const MAX_LONGEST_SHARE = 0.4;
+
 // Every bedside question with a best choice and at least one other, once each (the shared CPR
 // and ROSC questions appear under many beds but count once), plus every pre/post test item,
 // whose first choice is the answer (game.js shuffles both on screen).
