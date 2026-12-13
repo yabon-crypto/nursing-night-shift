@@ -5,6 +5,7 @@
 // one of those is caught here instead. At the end it draws a thousand nights of each shift, the
 // way startPublicNight does, and says how many patients a night gets from the beds listed.
 import { existsSync, readFileSync } from 'node:fs';
+import { lengthReport, clearlyLonger, MAX_LONGEST_SHARE } from './option-length.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = new URL('..', import.meta.url);
@@ -219,6 +220,18 @@ for (const shift of ['normal', 'hard']) {
     for (const f of night) if (f.c.night && !f.dark) fail('抽床', `${f.c.id} 標了 night，卻被排到熄燈前的 ${f.name}`);
   }
   summary.push(`${shift === 'hard' ? '大爛班' : '普通班'}：每晚 ${[...counts.keys()].sort().join('、')} 床${noDinner ? `（${noDinner / 10}% 的晚上沒有晚餐那一床）` : ''}`);
+}
+
+// ---------- answer length: the best choice must not give itself away by being much longer ----------
+const lengths = lengthReport(data);
+for (const q of [...lengths.bed, ...lengths.test]) {
+  if (clearlyLonger(q.best, q.other)) fail(q.where, `最佳答案 ${q.best} 字，比其他選項最長的 ${q.other} 字長太多，學生挑最長的就會對；請把錯的選項寫得具體一點，或把正解精簡`);
+}
+for (const [k, name] of [['bed', '床邊題'], ['test', '前後測']]) {
+  const qs = lengths[k], longest = qs.filter(q => q.best > q.other);
+  if (qs.length && longest.length > qs.length * MAX_LONGEST_SHARE) {
+    fail('選項長度', `${name}有 ${longest.length}/${qs.length} 題的最佳答案是最長的選項，超過 ${MAX_LONGEST_SHARE * 100}%；請把其中幾題的錯誤選項寫得比正解長：${longest.map(q => q.where).join('、')}`);
+  }
 }
 
 if (problems.length) {

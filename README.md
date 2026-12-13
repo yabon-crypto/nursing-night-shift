@@ -48,7 +48,7 @@
 | 內外二 19 | 中風與退化性神經疾病夜 | 神經系統：中風、巴金森、阿茲海默、MS、重症肌無力 | `?night=stroke` |
 | 內外二 20 | 急診夜 | 急症護理 | `?night=emerg` |
 
-每晚的資料在 `game/nights/<id>.js`（共用的小事電話、急救流程、ISBAR 在 `common.js`），清單在 `game/nights/index.js`。每晚 5 床：04C 逐步撤除、03C 提示一、06B 提示二（含急救）、07C 提示一、11C 無鷹架；16 個知識點、前測 A 與後測 B 各 16 題。`npm test` 會檢查每一晚的欄位、鷹架提示數、知識點覆蓋與前後測。下方原範本說明提到的 `public-cases.js`，在本專案對應到 `game/nights/` 裡的各晚檔案。
+每晚的資料在 `game/nights/<id>.js`（共用的小事電話、急救流程、ISBAR 在 `common.js`），清單在 `game/nights/index.js`。每晚 5 床：04C 逐步撤除、03C 提示一、06B 提示二（含急救）、07C 提示一、11C 無鷹架；16 個知識點、前測 A 與後測 B 各 16 題。`npm test` 會檢查每一晚的欄位、鷹架提示數、知識點覆蓋與前後測，也會檢查選項長度：正解如果比其他選項最長的還長 20% 以上（且多 3 字以上），就算不通過；每一晚的床邊題和前後測，正解剛好是最長選項的題數也不能超過 40%（亂猜約 25～33%），避免學生「挑最長的就對」；最後會印出全站正解最長的比例。下方原範本說明提到的 `public-cases.js`，在本專案對應到 `game/nights/` 裡的各晚檔案。
 
 以《我熱愛值班》範本製作 · drcharming.net（https://drcharming.net/）。程式依 PolyForm Noncommercial 1.0.0、文字依 CC BY-NC-SA 4.0 授權，僅供非商業教學使用，詳見 LICENSE.md。
 

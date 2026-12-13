@@ -43,8 +43,8 @@ export const AFTER_PHONE = ['掛上電話，腦袋還在想剛剛那床。', '�
 export const ARREST = {
   ask: '病人沒有反應、沒有呼吸！你要？',
   options: [
-    { id: 'cpr', text: '確認沒反應、沒呼吸、摸不到頸動脈，大聲求救、廣播急救，請人推急救車和 AED，立刻開始壓胸', grade: 'best', min: 0, cpr: true },
-    { id: 'call', text: '先打電話給值班醫師，等他來再決定', grade: 'bad', min: 3,
+    { id: 'cpr', text: '確認沒反應、沒呼吸、摸不到頸動脈，大聲求救並立刻壓胸，請人推急救車和 AED', grade: 'best', min: 0, cpr: true },
+    { id: 'call', text: '先打電話向值班醫師報告，請他來床邊判斷要不要急救，同時請人推急救車備用', grade: 'bad', min: 3,
       death: '沒有呼吸心跳時，每拖一分鐘，救回來的機會就少很多。發現的人要先叫人、立刻壓胸。' },
   ],
 };
@@ -53,7 +53,7 @@ export const ROSC = {
   options: [
     { id: 'icu', text: '持續監測，協助轉加護病房', grade: 'best', min: 20, next: 'done', outcome: 'icu',
       say: '加護病房的學姊推床來接。你把急救紀錄補完，窗外天快亮了。' },
-    { id: 'stay', text: '留在一般病房觀察就好', grade: 'ok', min: 3,
+    { id: 'stay', text: '留在一般病房，接上監視器，每 15 分鐘量一次生命徵象', grade: 'ok', min: 3,
       say: '值班醫師阿哲：「他剛剛心跳停過，要轉加護病房。」',
       why: '心跳停過的病人，要在加護病房密切監測。' },
   ],
